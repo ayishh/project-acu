@@ -8,12 +8,14 @@ import { NeuCard } from "@/components/ui/NeuCard";
 import { NeuButton } from "@/components/ui/NeuButton";
 import { NeuInput } from "@/components/ui/NeuInput";
 import { NeuIconWell } from "@/components/ui/NeuIconWell";
+import { useDemoStore } from "@/lib/demo/store";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/client";
 import type { SchoolYear, UserRole } from "@/types";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { refreshCloudState } = useDemoStore();
   const configured = isSupabaseConfigured();
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -97,6 +99,7 @@ export default function LoginPage() {
           .eq("id", data.user.id)
           .maybeSingle();
 
+        await refreshCloudState();
         router.push(profile?.role === "child" ? "/child" : "/parent");
         return;
       }

@@ -2,15 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, Plus, X, Sparkles, Database } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Menu, Plus, X, Sparkles, Database, LogOut } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { useDemoStore } from "@/lib/demo/store";
 import { LangToggle } from "./LangToggle";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function AppHeader() {
   const { t } = useLanguage();
+  const { cloudUser, signOutCloud } = useDemoStore();
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const supabaseReady = isSupabaseConfigured();
 
@@ -19,12 +22,18 @@ export function AppHeader() {
     { href: "/child", label: t.nav.child },
     { href: "/parent", label: t.nav.parent },
     { href: "/parent/link", label: t.nav.linkChild },
-    ...(supabaseReady ? [{ href: "/login", label: "Sign In" }] : []),
+    ...(supabaseReady && !cloudUser ? [{ href: "/login", label: "Sign In" }] : []),
   ];
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const handleSignOut = async () => {
+    await signOutCloud();
+    setMenuOpen(false);
+    router.push("/");
   };
 
   return (
@@ -64,19 +73,32 @@ export function AppHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <span
-            className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold neu-inset-sm lg:inline-flex"
-            title={supabaseReady ? t.supabaseMode : t.demoMode}
-          >
-            {supabaseReady ? (
+          {cloudUser ? (
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="hidden min-h-10 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-[#3D4852] neu-btn-secondary cursor-pointer lg:inline-flex"
+              title="Sign Out"
+            >
               <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
-            ) : (
-              <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
-            )}
-            <span className="text-[#3D4852]">
-              {supabaseReady ? t.supabaseMode : t.demoMode}
+              <span>{cloudUser.displayName}</span>
+              <LogOut className="h-3.5 w-3.5 text-[#6B7280]" />
+            </button>
+          ) : (
+            <span
+              className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold neu-inset-sm lg:inline-flex"
+              title={supabaseReady ? t.supabaseMode : t.demoMode}
+            >
+              {supabaseReady ? (
+                <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
+              )}
+              <span className="text-[#3D4852]">
+                {supabaseReady ? t.supabaseMode : t.demoMode}
+              </span>
             </span>
-          </span>
+          )}
 
           <LangToggle />
 
@@ -109,14 +131,25 @@ export function AppHeader() {
                 {item.label}
               </Link>
             ))}
-            <div className="mt-2 flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-semibold neu-inset-sm text-[#6B7280]">
-              {supabaseReady ? (
-                <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
-              ) : (
-                <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
-              )}
-              <span>{supabaseReady ? t.supabaseMode : t.demoMode}</span>
-            </div>
+            {cloudUser ? (
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="mt-2 min-h-12 flex items-center justify-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold text-[#3D4852] neu-btn-secondary cursor-pointer"
+              >
+                <LogOut className="h-4 w-4 text-[#6B7280]" />
+                <span>Sign Out ({cloudUser.displayName})</span>
+              </button>
+            ) : (
+              <div className="mt-2 flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-semibold neu-inset-sm text-[#6B7280]">
+                {supabaseReady ? (
+                  <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
+                ) : (
+                  <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
+                )}
+                <span>{supabaseReady ? t.supabaseMode : t.demoMode}</span>
+              </div>
+            )}
           </nav>
         </div>
       )}

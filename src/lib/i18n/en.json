@@ -1,6 +1,6 @@
 {
-  "appName": "Project Naddine",
-  "appSubtitle": "Primary Math Daily Drill",
+  "appName": "ACU",
+  "appSubtitle": "Advance Calculation and Understanding",
   "demoMode": "Local Demo Mode",
   "supabaseMode": "Supabase Connected",
   "resetDemo": "Reset Demo",
@@ -66,7 +66,7 @@
     "generateNew": "Generate New Code",
     "copyCode": "Copy PIN",
     "copied": "Copied!",
-    "step1": "Parent opens Project Naddine on their phone.",
+    "step1": "Parent opens ACU on their phone.",
     "step2": "Go to Parent Dashboard and tap Link Child.",
     "step3": "Scan the QR code or type the 6-digit PIN above.",
     "backToChild": "Back to Child Hub",

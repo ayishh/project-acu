@@ -13,26 +13,32 @@ import type { ChildProfile } from "@/types";
 
 export default function ParentLinkPage() {
   const { t } = useLanguage();
-  const { redeemDemoLinkCode } = useDemoStore();
+  const { redeemLinkCodeAsync } = useDemoStore();
 
   const [pin, setPin] = useState("");
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [linkedChild, setLinkedChild] = useState<ChildProfile | null>(null);
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setError(null);
+    setBusy(true);
 
-    const result = redeemDemoLinkCode(pin);
-    if (!result.ok) {
-      if (result.reason === "expired") setError(t.link.errorExpired);
-      else if (result.reason === "used") setError(t.link.errorUsed);
-      else setError(t.link.errorInvalid);
-      return;
+    try {
+      const result = await redeemLinkCodeAsync(pin);
+      if (!result.ok) {
+        if (result.reason === "expired") setError(t.link.errorExpired);
+        else if (result.reason === "used") setError(t.link.errorUsed);
+        else setError(t.link.errorInvalid);
+        return;
+      }
+
+      setLinkedChild(result.child);
+      setPin("");
+    } finally {
+      setBusy(false);
     }
-
-    setLinkedChild(result.child);
-    setPin("");
   };
 
   return (
@@ -120,9 +126,9 @@ export default function ParentLinkPage() {
               variant="primary"
               size="lg"
               className="w-full"
-              disabled={pin.length !== 6}
+              disabled={busy || pin.length !== 6}
             >
-              {t.link.submitLink}
+              {busy ? "Linking..." : t.link.submitLink}
             </NeuButton>
           </form>
         )}

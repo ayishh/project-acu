@@ -1,6 +1,6 @@
 {
-  "appName": "Project Naddine",
-  "appSubtitle": "Latihan Harian Matematik Sekolah Rendah",
+  "appName": "ACU",
+  "appSubtitle": "Advance Calculation and Understanding",
   "demoMode": "Mod Demo Tempatan",
   "supabaseMode": "Supabase Disambungkan",
   "resetDemo": "Set Semula Demo",
@@ -66,7 +66,7 @@
     "generateNew": "Jana Kod Baharu",
     "copyCode": "Salin PIN",
     "copied": "Disalin!",
-    "step1": "Ibu bapa membuka Project Naddine pada telefon mereka.",
+    "step1": "Ibu bapa membuka ACU pada telefon mereka.",
     "step2": "Pergi ke Papan Pemuka Ibu Bapa dan tekan Paut Anak.",
     "step3": "Imbas kod QR atau taip PIN 6 digit di atas.",
     "backToChild": "Kembali ke Hab Anak",

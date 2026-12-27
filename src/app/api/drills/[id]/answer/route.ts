@@ -4,6 +4,7 @@ import {
   GEMS_BY_TIER,
   RETRY_RECOVERY_GEMS,
   addDaysToDateKey,
+  calculateStars,
   getLocalDateKey,
 } from "@/lib/drill-queue/scoring";
 import type { DifficultyTier, GeneratedQuestion } from "@/types";
@@ -65,6 +66,7 @@ export async function POST(
       : GEMS_BY_TIER[tier]
     : 0;
 
+  // Trigger on_drill_attempt_answered awards gems and increments drill score atomically.
   await supabase
     .from("drill_attempts")
     .update({
@@ -72,7 +74,10 @@ export async function POST(
       is_correct: isCorrect,
       scratchpad_used: Boolean(body.scratchpadUsed),
     })
-    .eq("id", attempt.id);
+    .eq("id", attempt.id)
+    .is("child_answer", null);
+
+  let drillCompletedNow = false;
 
   if (!isRetry) {
     const today = getLocalDateKey();
@@ -107,6 +112,40 @@ export async function POST(
         })
         .eq("id", existingMistake.id);
     }
+
+    // Check if all main questions are now answered; trigger awards +20 bonus & streak.
+    const { data: mainAttempts } = await supabase
+      .from("drill_attempts")
+      .select("child_answer, is_correct")
+      .eq("drill_id", drillId)
+      .neq("slot_type", "retry");
+
+    if (
+      mainAttempts &&
+      mainAttempts.length > 0 &&
+      mainAttempts.every((row) => row.child_answer !== null)
+    ) {
+      const { data: drillRow } = await supabase
+        .from("daily_drills")
+        .select("status")
+        .eq("id", drillId)
+        .single();
+
+      if (drillRow && drillRow.status !== "completed") {
+        const finalScore = mainAttempts.filter((row) => row.is_correct).length;
+        const starsEarned = calculateStars(finalScore, mainAttempts.length);
+        await supabase
+          .from("daily_drills")
+          .update({
+            status: "completed",
+            stars_earned: starsEarned,
+            completed_at: new Date().toISOString(),
+          })
+          .eq("id", drillId)
+          .neq("status", "completed");
+        drillCompletedNow = true;
+      }
+    }
   }
 
   return NextResponse.json({
@@ -114,5 +153,6 @@ export async function POST(
     correctAnswer: question.correctAnswer,
     steps: question.steps,
     gemsAwarded,
+    drillCompletedNow,
   });
 }

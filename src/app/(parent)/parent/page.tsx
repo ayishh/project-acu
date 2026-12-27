@@ -40,7 +40,7 @@ export default function ParentDashboardPage() {
 
   const linkedChildren = state.children.filter((c) => c.linkedToParent);
   const [selectedId, setSelectedId] = useState<string>(
-    linkedChildren[0]?.id ?? state.children[0].id
+    linkedChildren[0]?.id ?? state.children[0]?.id ?? ""
   );
   const [activeTab, setActiveTab] = useState<ParentTab>("topics");
 
@@ -113,6 +113,20 @@ export default function ParentDashboardPage() {
         <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
           {t.parent.linkedChildren}
         </p>
+        {linkedChildren.length === 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 neu-inset">
+            <p className="text-sm text-[#6B7280]">
+              No children linked yet. Click <strong>+ Link Child</strong> and enter
+              your child&apos;s 6-digit PIN to get started.
+            </p>
+            <Link href="/parent/link">
+              <NeuButton variant="primary" size="sm">
+                <UserPlus className="h-4 w-4" />
+                {t.parent.linkAnother}
+              </NeuButton>
+            </Link>
+          </div>
+        ) : (
         <div className="flex flex-wrap gap-3">
           {linkedChildren.map((child) => {
             const isSelected = activeChild?.id === child.id;
@@ -141,6 +155,7 @@ export default function ParentDashboardPage() {
             );
           })}
         </div>
+        )}
       </NeuCard>
 
       {activeChild && (

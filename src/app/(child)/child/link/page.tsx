@@ -19,7 +19,7 @@ function formatRemaining(ms: number): string {
 
 export default function ChildLinkPage() {
   const { t } = useLanguage();
-  const { state, createDemoLinkCode } = useDemoStore();
+  const { state, createLinkCodeAsync } = useDemoStore();
 
   const child =
     state.children.find((c) => c.id === state.activeChildId) ??
@@ -29,29 +29,30 @@ export default function ChildLinkPage() {
   const [remainingMs, setRemainingMs] = useState<number>(15 * 60 * 1000);
   const [copied, setCopied] = useState(false);
 
-  const generateCode = useCallback(() => {
-    const next = createDemoLinkCode(child.id);
+  const generateCode = useCallback(async () => {
+    if (!child) return;
+    const next = await createLinkCodeAsync(child.id);
+    if (!next) return;
     setRecord(next);
     setRemainingMs(Date.parse(next.expiresAt) - Date.now());
     setCopied(false);
-  }, [child.id, createDemoLinkCode]);
+  }, [child, createLinkCodeAsync]);
 
   useEffect(() => {
-    if (!record) {
-      const existing = state.linkCodes.find(
-        (c) =>
-          c.childId === child.id &&
-          c.usedAt === null &&
-          Date.parse(c.expiresAt) > Date.now()
-      );
-      if (existing) {
-        setRecord(existing);
-        setRemainingMs(Date.parse(existing.expiresAt) - Date.now());
-      } else {
-        generateCode();
-      }
+    if (!child || record) return;
+    const existing = state.linkCodes.find(
+      (c) =>
+        c.childId === child.id &&
+        c.usedAt === null &&
+        Date.parse(c.expiresAt) > Date.now()
+    );
+    if (existing) {
+      setRecord(existing);
+      setRemainingMs(Date.parse(existing.expiresAt) - Date.now());
+    } else {
+      void generateCode();
     }
-  }, [child.id, generateCode, record, state.linkCodes]);
+  }, [child, generateCode, record, state.linkCodes]);
 
   useEffect(() => {
     if (!record) return;
@@ -86,10 +87,12 @@ export default function ChildLinkPage() {
 
       <NeuCard padding="lg" className="space-y-8 text-center">
         <div className="space-y-2">
-          <span className="inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold text-[#6C63FF] neu-inset-sm">
-            {child.displayName} ·{" "}
-            {child.schoolYear === 1 ? t.landing.std1Label : t.landing.std5Label}
-          </span>
+          {child && (
+            <span className="inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold text-[#6C63FF] neu-inset-sm">
+              {child.displayName} ·{" "}
+              {child.schoolYear === 1 ? t.landing.std1Label : t.landing.std5Label}
+            </span>
+          )}
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#3D4852]">
             {t.link.childTitle}
           </h1>
@@ -104,7 +107,7 @@ export default function ChildLinkPage() {
             <div className="rounded-2xl p-4 neu-extruded-sm">
               {record ? (
                 <QRCodeSVG
-                  value={`naddine-link:${record.code}`}
+                  value={`acu-link:${record.code}`}
                   size={180}
                   bgColor="#E0E5EC"
                   fgColor="#3D4852"
@@ -151,7 +154,7 @@ export default function ChildLinkPage() {
               </>
             )}
           </NeuButton>
-          <NeuButton variant="secondary" onClick={generateCode}>
+          <NeuButton variant="secondary" onClick={() => void generateCode()}>
             <RefreshCw className="h-4 w-4" />
             {t.link.generateNew}
           </NeuButton>

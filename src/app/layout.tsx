@@ -21,7 +21,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Project Naddine — Primary Math Daily Drill",
+  title: "ACU — Advance Calculation and Understanding",
   description:
     "Bilingual Malaysian Standard 1 (KP2027) and Standard 5 (KSSR Semakan 2017) daily math practice with parent controls and real-world rewards.",
   manifest: "/manifest.json",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Naddine Math",
+    title: "ACU Math",
   },
 };
 
@@ -51,8 +51,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${plusJakartaSans.variable} ${dmSans.variable}`}
+      suppressHydrationWarning
     >
-      <body className="bg-[#E0E5EC] text-[#3D4852] antialiased">
+      <body
+        className="bg-[#E0E5EC] text-[#3D4852] antialiased"
+        suppressHydrationWarning
+      >
         <LanguageProvider>
           <DemoStoreProvider>
             <PwaRegistrar />

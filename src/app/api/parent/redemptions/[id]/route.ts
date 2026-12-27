@@ -31,48 +31,26 @@ export async function PATCH(
     return NextResponse.json({ error: "Invalid decision" }, { status: 400 });
   }
 
-  const { data: existing } = await supabase
+  // Atomic refund & double-resolution guard are enforced by trigger on_redemption_update.
+  const { data: updated, error: updateError } = await supabase
     .from("reward_redemptions")
-    .select("*")
+    .update({ status: body.decision })
     .eq("id", redemptionId)
     .eq("parent_id", user.id)
+    .select("id, status")
     .maybeSingle();
 
-  if (!existing) {
-    return NextResponse.json({ error: "Redemption not found" }, { status: 404 });
-  }
-
-  if (existing.status !== "pending") {
-    return NextResponse.json({ error: "already_resolved" }, { status: 409 });
-  }
-
-  const resolvedAt = new Date().toISOString();
-  const { error: updateError } = await supabase
-    .from("reward_redemptions")
-    .update({ status: body.decision, resolved_at: resolvedAt })
-    .eq("id", redemptionId);
-
   if (updateError) {
+    const msg = updateError.message.toLowerCase();
+    if (msg.includes("already resolved")) {
+      return NextResponse.json({ error: "already_resolved" }, { status: 409 });
+    }
     return NextResponse.json({ error: "Update failed" }, { status: 500 });
   }
 
-  if (body.decision === "rejected") {
-    const { data: childSettings } = await supabase
-      .from("child_settings")
-      .select("gems_balance")
-      .eq("child_id", existing.child_id)
-      .single();
-
-    if (childSettings) {
-      await supabase
-        .from("child_settings")
-        .update({
-          gems_balance: childSettings.gems_balance + existing.gem_cost_snapshot,
-          updated_at: resolvedAt,
-        })
-        .eq("child_id", existing.child_id);
-    }
+  if (!updated) {
+    return NextResponse.json({ error: "Redemption not found" }, { status: 404 });
   }
 
-  return NextResponse.json({ ok: true, status: body.decision });
+  return NextResponse.json({ ok: true, status: updated.status });
 }

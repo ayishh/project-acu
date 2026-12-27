@@ -39,6 +39,22 @@ function ChildHubContent() {
     state.children.find((c) => c.id === state.activeChildId) ??
     state.children[0];
 
+  if (!child) {
+    return (
+      <NeuCard padding="lg" className="mx-auto max-w-xl text-center space-y-4">
+        <h1 className="font-display text-2xl font-bold text-[#3D4852]">
+          No child profile loaded
+        </h1>
+        <p className="text-sm text-[#6B7280]">
+          Sign in with a child account or switch back to Local Demo Mode.
+        </p>
+        <Link href="/login">
+          <NeuButton variant="primary">Sign In</NeuButton>
+        </Link>
+      </NeuCard>
+    );
+  }
+
   const today = getLocalDateKey();
   const todayDrill = [...state.drills]
     .reverse()

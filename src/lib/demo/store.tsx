@@ -19,6 +19,7 @@ import type {
   RewardItem,
   RewardRedemption,
   SchoolYear,
+  UserRole,
 } from "@/types";
 import {
   createLinkCodeRecord,
@@ -40,8 +41,16 @@ import {
   requestRewardRedemption,
   resolveRewardRedemption,
 } from "@/lib/rewards/logic";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/client";
 
 const STORAGE_KEY = "naddine_demo_v1";
+
+export interface CloudUser {
+  id: string;
+  role: UserRole;
+  displayName: string;
+}
 
 interface DemoState {
   activeChildId: string;
@@ -96,7 +105,7 @@ function buildSeededInitialState(): DemoState {
         gemsAwarded: 5,
         scratchpadUsed: false,
         answeredAt: yesterdayIso,
-      } as DrillQuestionItem,
+      },
       {
         attemptId: "seed-att-2",
         slotType: "active",
@@ -346,11 +355,18 @@ type RedeemDemoResult =
 
 interface DemoStoreContextValue {
   state: DemoState;
+  cloudUser: CloudUser | null;
+  isCloudMode: boolean;
+  cloudLoading: boolean;
+  refreshCloudState: () => Promise<void>;
+  signOutCloud: () => Promise<void>;
   setActiveChild: (childId: string) => void;
   toggleActiveNode: (childId: string, nodeCode: string) => void;
   setChildYear: (childId: string, schoolYear: SchoolYear) => void;
   createDemoLinkCode: (childId: string) => LinkCodeRecord;
+  createLinkCodeAsync: (childId: string) => Promise<LinkCodeRecord | null>;
   redeemDemoLinkCode: (code: string) => RedeemDemoResult;
+  redeemLinkCodeAsync: (code: string) => Promise<RedeemDemoResult>;
   startOrResumeTodayDrill: (childId: string) => DailyDrillSession;
   startFreshPracticeDrill: (childId: string) => DailyDrillSession;
   submitDrillAnswer: (
@@ -384,10 +400,56 @@ const DemoStoreContext = createContext<DemoStoreContextValue | null>(null);
 
 export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<DemoState>(() => buildSeededInitialState());
+  const [cloudUser, setCloudUser] = useState<CloudUser | null>(null);
+  const [cloudLoading, setCloudLoading] = useState<boolean>(() =>
+    isSupabaseConfigured()
+  );
   const [hydrated, setHydrated] = useState(false);
+
   const stateRef = useRef<DemoState>(state);
   stateRef.current = state;
+  const isCloudMode = cloudUser !== null;
 
+  const refreshCloudState = useCallback(async () => {
+    if (!isSupabaseConfigured()) {
+      setCloudUser(null);
+      setCloudLoading(false);
+      return;
+    }
+
+    setCloudLoading(true);
+    try {
+      const res = await fetch("/api/me", { cache: "no-store" });
+      if (!res.ok) {
+        setCloudUser(null);
+        return;
+      }
+      const data = await res.json();
+      if (!data?.authenticated) {
+        setCloudUser(null);
+        return;
+      }
+
+      setCloudUser(data.user as CloudUser);
+      const nextChildren: ChildProfile[] = data.children ?? [];
+      setState({
+        activeChildId: nextChildren[0]?.id ?? "",
+        children: nextChildren,
+        rewards: data.rewards ?? [],
+        redemptions: data.redemptions ?? [],
+        linkCodes: [],
+        drills: data.drills ?? [],
+        mistakeQueue: data.mistakeQueue ?? {},
+        activityLog: data.activityLog ?? [],
+      });
+    } catch {
+      setCloudUser(null);
+    } finally {
+      setCloudLoading(false);
+    }
+  }, []);
+
+  // Hydrate local demo state first, then overlay live Supabase state if signed in.
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -415,16 +477,30 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setHydrated(true);
     }
-  }, []);
 
+    if (isSupabaseConfigured()) {
+      void refreshCloudState();
+    }
+  }, [refreshCloudState]);
+
+  // Persist local demo state only when NOT in Cloud Mode.
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || isCloudMode) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Ignore storage quota errors.
     }
-  }, [state, hydrated]);
+  }, [state, hydrated, isCloudMode]);
+
+  const signOutCloud = useCallback(async () => {
+    const supabase = createClient();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    setCloudUser(null);
+    setState(buildSeededInitialState());
+  }, []);
 
   const setActiveChild = useCallback((childId: string) => {
     setState((prev) => ({
@@ -435,19 +511,32 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const toggleActiveNode = useCallback((childId: string, nodeCode: string) => {
-    setState((prev) => ({
-      ...prev,
-      children: prev.children.map((child) => {
-        if (child.id !== childId) return child;
-        const exists = child.activeNodes.includes(nodeCode);
-        const nextNodes = exists
-          ? child.activeNodes.filter((code) => code !== nodeCode)
-          : [...child.activeNodes, nodeCode];
-        return { ...child, activeNodes: nextNodes };
-      }),
-    }));
-  }, []);
+  const toggleActiveNode = useCallback(
+    (childId: string, nodeCode: string) => {
+      const target = stateRef.current.children.find((c) => c.id === childId);
+      const nextNodes = target
+        ? target.activeNodes.includes(nodeCode)
+          ? target.activeNodes.filter((code) => code !== nodeCode)
+          : [...target.activeNodes, nodeCode]
+        : [nodeCode];
+
+      setState((prev) => ({
+        ...prev,
+        children: prev.children.map((child) =>
+          child.id === childId ? { ...child, activeNodes: nextNodes } : child
+        ),
+      }));
+
+      if (cloudUser?.role === "parent") {
+        void fetch(`/api/parent/children/${childId}/topics`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ activeNodes: nextNodes }),
+        });
+      }
+    },
+    [cloudUser]
+  );
 
   const setChildYear = useCallback((childId: string, schoolYear: SchoolYear) => {
     setState((prev) => ({
@@ -469,6 +558,24 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
     }));
     return record;
   }, []);
+
+  const createLinkCodeAsync = useCallback(
+    async (childId: string): Promise<LinkCodeRecord | null> => {
+      if (cloudUser?.role === "child") {
+        const res = await fetch("/api/link/create-code", { method: "POST" });
+        if (!res.ok) return null;
+        const data = (await res.json()) as { code: string; expiresAt: string };
+        return {
+          code: data.code,
+          childId: cloudUser.id,
+          expiresAt: data.expiresAt,
+          usedAt: null,
+        };
+      }
+      return createDemoLinkCode(childId);
+    },
+    [cloudUser, createDemoLinkCode]
+  );
 
   const redeemDemoLinkCode = useCallback((rawCode: string): RedeemDemoResult => {
     const current = stateRef.current;
@@ -501,34 +608,87 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
     return { ok: true, child: updatedChild };
   }, []);
 
-  const startOrResumeTodayDrill = useCallback((childId: string): DailyDrillSession => {
-    const current = stateRef.current;
-    const today = getLocalDateKey();
-    const existing = [...current.drills]
-      .reverse()
-      .find((d) => d.childId === childId && d.drillDate === today);
+  const redeemLinkCodeAsync = useCallback(
+    async (rawCode: string): Promise<RedeemDemoResult> => {
+      if (cloudUser?.role === "parent") {
+        const res = await fetch("/api/link/redeem-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: rawCode.trim() }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const reason =
+            data?.error === "expired"
+              ? "expired"
+              : data?.error === "used"
+              ? "used"
+              : "invalid";
+          return { ok: false, reason };
+        }
 
-    if (existing) return existing;
+        await refreshCloudState();
+        return {
+          ok: true,
+          child: {
+            id: data.childId,
+            displayName: data.displayName ?? "Student",
+            schoolYear: (data.schoolYear === 1 ? 1 : 5) as SchoolYear,
+            linkedToParent: true,
+            activeNodes: [],
+            completedNodes: [],
+            dailyTarget: 10,
+            gemsBalance: 0,
+            starsTotal: 0,
+            currentStreak: 0,
+            longestStreak: 0,
+            lastDrillDate: null,
+          },
+        };
+      }
+      return redeemDemoLinkCode(rawCode);
+    },
+    [cloudUser, refreshCloudState, redeemDemoLinkCode]
+  );
 
-    const child =
-      current.children.find((c) => c.id === childId) ?? current.children[0];
-    const nextDrill = buildDailyDrill({
-      childId: child.id,
-      schoolYear: child.schoolYear,
-      activeNodes: child.activeNodes,
-      completedNodes: child.completedNodes,
-      mistakeQueue: current.mistakeQueue[child.id] ?? [],
-      drillDate: today,
-      totalQs: child.dailyTarget || 10,
-    });
+  const startOrResumeTodayDrill = useCallback(
+    (childId: string): DailyDrillSession => {
+      const current = stateRef.current;
+      const today = getLocalDateKey();
+      const existing = [...current.drills]
+        .reverse()
+        .find((d) => d.childId === childId && d.drillDate === today);
 
-    setState((prev) => ({
-      ...prev,
-      drills: [...prev.drills, nextDrill],
-    }));
+      if (existing) return existing;
 
-    return nextDrill;
-  }, []);
+      const child =
+        current.children.find((c) => c.id === childId) ?? current.children[0];
+      const nextDrill = buildDailyDrill({
+        childId: child.id,
+        schoolYear: child.schoolYear,
+        activeNodes: child.activeNodes,
+        completedNodes: child.completedNodes,
+        mistakeQueue: current.mistakeQueue[child.id] ?? [],
+        drillDate: today,
+        totalQs: child.dailyTarget || 10,
+      });
+
+      setState((prev) => ({
+        ...prev,
+        drills: [...prev.drills, nextDrill],
+      }));
+
+      // Sync creation to Supabase if in Cloud Mode (re-hydrates real DB UUIDs).
+      if (cloudUser?.role === "child") {
+        void fetch("/api/drills/today", { method: "POST" }).then(() =>
+          refreshCloudState()
+        );
+      }
+
+      return nextDrill;
+    },
+    [cloudUser, refreshCloudState]
+  );
 
   const startFreshPracticeDrill = useCallback((childId: string): DailyDrillSession => {
     const current = stateRef.current;
@@ -697,38 +857,56 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
         };
       });
 
+      // Persist answer to Supabase when in Cloud Mode on a DB-backed drill.
+      if (cloudUser?.role === "child" && !drillId.startsWith("drill-")) {
+        void fetch(`/api/drills/${drillId}/answer`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ attemptId, answer, scratchpadUsed }),
+        });
+      }
+
       return { isCorrect, gemsAwarded, drillCompletedNow };
     },
-    []
+    [cloudUser]
   );
 
-  const startRetryRound = useCallback((drillId: string): DrillQuestionItem[] => {
-    const current = stateRef.current;
-    const drill = current.drills.find((d) => d.id === drillId);
-    if (!drill) return [];
-    if (drill.retryItems.length > 0) return drill.retryItems;
+  const startRetryRound = useCallback(
+    (drillId: string): DrillQuestionItem[] => {
+      const current = stateRef.current;
+      const drill = current.drills.find((d) => d.id === drillId);
+      if (!drill) return [];
+      if (drill.retryItems.length > 0) return drill.retryItems;
 
-    const wrongItems = drill.items.filter((it) => it.isCorrect === false);
-    const seen = new Set<string>();
-    const retryItems: DrillQuestionItem[] = [];
+      const wrongItems = drill.items.filter((it) => it.isCorrect === false);
+      const seen = new Set<string>();
+      const retryItems: DrillQuestionItem[] = [];
 
-    for (const wrong of wrongItems) {
-      if (seen.has(wrong.question.nodeCode)) continue;
-      seen.add(wrong.question.nodeCode);
-      retryItems.push(
-        buildRetryVariation(wrong.question.nodeCode, wrong.question.tier)
-      );
-    }
+      for (const wrong of wrongItems) {
+        if (seen.has(wrong.question.nodeCode)) continue;
+        seen.add(wrong.question.nodeCode);
+        retryItems.push(
+          buildRetryVariation(wrong.question.nodeCode, wrong.question.tier)
+        );
+      }
 
-    setState((prev) => ({
-      ...prev,
-      drills: prev.drills.map((d) =>
-        d.id === drillId ? { ...d, retryItems } : d
-      ),
-    }));
+      setState((prev) => ({
+        ...prev,
+        drills: prev.drills.map((d) =>
+          d.id === drillId ? { ...d, retryItems } : d
+        ),
+      }));
 
-    return retryItems;
-  }, []);
+      if (cloudUser?.role === "child" && !drillId.startsWith("drill-")) {
+        void fetch(`/api/drills/${drillId}/retry`, { method: "POST" }).then(() =>
+          refreshCloudState()
+        );
+      }
+
+      return retryItems;
+    },
+    [cloudUser, refreshCloudState]
+  );
 
   const createReward = useCallback(
     (input: {
@@ -760,45 +938,87 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         rewards: [reward, ...prev.rewards],
       }));
+
+      if (cloudUser?.role === "parent") {
+        void fetch("/api/parent/rewards", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(input),
+        }).then(() => refreshCloudState());
+      }
     },
-    []
+    [cloudUser, refreshCloudState]
   );
 
-  const toggleRewardActive = useCallback((rewardId: string) => {
-    setState((prev) => ({
-      ...prev,
-      rewards: prev.rewards.map((r) =>
-        r.id === rewardId ? { ...r, isActive: !r.isActive } : r
-      ),
-    }));
-  }, []);
+  const toggleRewardActive = useCallback(
+    (rewardId: string) => {
+      const target = stateRef.current.rewards.find((r) => r.id === rewardId);
+      const nextActive = target ? !target.isActive : true;
 
-  const deleteReward = useCallback((rewardId: string) => {
-    setState((prev) => ({
-      ...prev,
-      rewards: prev.rewards.filter((r) => r.id !== rewardId),
-    }));
-  }, []);
+      setState((prev) => ({
+        ...prev,
+        rewards: prev.rewards.map((r) =>
+          r.id === rewardId ? { ...r, isActive: nextActive } : r
+        ),
+      }));
 
-  const redeemReward = useCallback((childId: string, rewardId: string) => {
-    const current = stateRef.current;
-    const child = current.children.find((c) => c.id === childId);
-    const reward = current.rewards.find((r) => r.id === rewardId);
-    if (!child) return { ok: false as const, reason: "not_found" as const };
+      if (cloudUser?.role === "parent") {
+        void fetch(`/api/parent/rewards/${rewardId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isActive: nextActive }),
+        });
+      }
+    },
+    [cloudUser]
+  );
 
-    const result = requestRewardRedemption(child, reward);
-    if (!result.ok) return result;
+  const deleteReward = useCallback(
+    (rewardId: string) => {
+      setState((prev) => ({
+        ...prev,
+        rewards: prev.rewards.filter((r) => r.id !== rewardId),
+      }));
 
-    setState((prev) => ({
-      ...prev,
-      children: prev.children.map((c) =>
-        c.id === childId ? result.nextChild : c
-      ),
-      redemptions: [result.redemption, ...prev.redemptions],
-    }));
+      if (cloudUser?.role === "parent") {
+        void fetch(`/api/parent/rewards/${rewardId}`, {
+          method: "DELETE",
+        });
+      }
+    },
+    [cloudUser]
+  );
 
-    return { ok: true as const };
-  }, []);
+  const redeemReward = useCallback(
+    (childId: string, rewardId: string) => {
+      const current = stateRef.current;
+      const child = current.children.find((c) => c.id === childId);
+      const reward = current.rewards.find((r) => r.id === rewardId);
+      if (!child) return { ok: false as const, reason: "not_found" as const };
+
+      const result = requestRewardRedemption(child, reward);
+      if (!result.ok) return result;
+
+      setState((prev) => ({
+        ...prev,
+        children: prev.children.map((c) =>
+          c.id === childId ? result.nextChild : c
+        ),
+        redemptions: [result.redemption, ...prev.redemptions],
+      }));
+
+      if (cloudUser?.role === "child") {
+        void fetch("/api/rewards/redeem", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rewardId }),
+        }).then(() => refreshCloudState());
+      }
+
+      return { ok: true as const };
+    },
+    [cloudUser, refreshCloudState]
+  );
 
   const resolveRedemption = useCallback(
     (redemptionId: string, decision: "approved" | "rejected") => {
@@ -821,12 +1041,24 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
         ),
       }));
 
+      if (cloudUser?.role === "parent") {
+        void fetch(`/api/parent/redemptions/${redemptionId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ decision }),
+        });
+      }
+
       return { ok: true as const };
     },
-    []
+    [cloudUser]
   );
 
   const resetDemo = useCallback(() => {
+    if (isCloudMode) {
+      void refreshCloudState();
+      return;
+    }
     const fresh = buildSeededInitialState();
     setState(fresh);
     try {
@@ -834,16 +1066,23 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage errors.
     }
-  }, []);
+  }, [isCloudMode, refreshCloudState]);
 
   const value = useMemo<DemoStoreContextValue>(
     () => ({
       state,
+      cloudUser,
+      isCloudMode,
+      cloudLoading,
+      refreshCloudState,
+      signOutCloud,
       setActiveChild,
       toggleActiveNode,
       setChildYear,
       createDemoLinkCode,
+      createLinkCodeAsync,
       redeemDemoLinkCode,
+      redeemLinkCodeAsync,
       startOrResumeTodayDrill,
       startFreshPracticeDrill,
       submitDrillAnswer,
@@ -857,11 +1096,18 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       state,
+      cloudUser,
+      isCloudMode,
+      cloudLoading,
+      refreshCloudState,
+      signOutCloud,
       setActiveChild,
       toggleActiveNode,
       setChildYear,
       createDemoLinkCode,
+      createLinkCodeAsync,
       redeemDemoLinkCode,
+      redeemLinkCodeAsync,
       startOrResumeTodayDrill,
       startFreshPracticeDrill,
       submitDrillAnswer,
