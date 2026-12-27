@@ -13,6 +13,8 @@ import type {
   SchoolYear,
 } from "@/types";
 
+export const preferredRegion = "sin1";
+
 function unpackTitle(raw: string): { en: string; bm: string } {
   const parts = raw.split(" || ");
   if (parts.length === 2) {
@@ -57,8 +59,16 @@ export async function GET() {
     childIds = (links ?? []).map((l) => l.child_id);
   }
 
-  const [{ data: childProfiles }, { data: settingsRows }, { data: drillRows }, { data: attemptRows }, { data: mistakeRows }, { data: rewardRows }, { data: redemptionRows }] =
-    await Promise.all([
+  const [
+    { data: childProfiles },
+    { data: settingsRows },
+    { data: drillRows },
+    { data: attemptRows },
+    { data: mistakeRows },
+    { data: rewardRows },
+    { data: redemptionRows },
+    { data: myLinkRows },
+  ] = await Promise.all([
       childIds.length > 0
         ? supabase
             .from("profiles")
@@ -107,6 +117,13 @@ export async function GET() {
             .select("*")
             .eq("child_id", user.id)
             .order("created_at", { ascending: false }),
+      profile.role === "child"
+        ? supabase
+            .from("parent_child_links")
+            .select("id")
+            .eq("child_id", user.id)
+            .limit(1)
+        : Promise.resolve({ data: [] }),
     ]);
 
   // Sum stars earned per child from drills
@@ -133,14 +150,9 @@ export async function GET() {
     };
   });
 
-  // For child role, check if actually linked to a parent
+  // For child role, set link status from the parallel query
   if (profile.role === "child" && children.length > 0) {
-    const { data: myLink } = await supabase
-      .from("parent_child_links")
-      .select("id")
-      .eq("child_id", user.id)
-      .limit(1);
-    children[0].linkedToParent = Boolean(myLink && myLink.length > 0);
+    children[0].linkedToParent = Boolean(myLinkRows && myLinkRows.length > 0);
   }
 
   const drills: DailyDrillSession[] = (drillRows ?? []).map((d) => {

@@ -9,10 +9,11 @@ import { useDemoStore } from "@/lib/demo/store";
 export function MobileBottomNav() {
   const pathname = usePathname();
   const { lang, t } = useLanguage();
-  const { cloudUser } = useDemoStore();
+  const { cloudUser, cloudLoading } = useDemoStore();
 
-  // Hide during active drill so children don't exit accidentally by thumb tap.
-  if (pathname.startsWith("/child/drill")) {
+  // Hide during active drill so children don't exit accidentally by thumb tap,
+  // and wait for initial cloud auth check so demo tabs never flash on refresh.
+  if (pathname.startsWith("/child/drill") || (cloudLoading && !cloudUser)) {
     return null;
   }
 

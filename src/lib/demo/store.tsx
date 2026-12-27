@@ -45,6 +45,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/client";
 
 const STORAGE_KEY = "naddine_demo_v1";
+const CLOUD_CACHE_KEY = "acu_cloud_cache_v1";
 
 export interface CloudUser {
   id: string;
@@ -408,6 +409,8 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
 
   const stateRef = useRef<DemoState>(state);
   stateRef.current = state;
+  const cloudUserRef = useRef<CloudUser | null>(cloudUser);
+  cloudUserRef.current = cloudUser;
   const isCloudMode = cloudUser !== null;
 
   const refreshCloudState = useCallback(async () => {
@@ -419,20 +422,33 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
 
     setCloudLoading(true);
     try {
-      const res = await fetch("/api/me", { cache: "no-store" });
+      const res = await fetch("/api/me", {
+        cache: "no-store",
+        credentials: "same-origin",
+      });
       if (!res.ok) {
-        setCloudUser(null);
+        // Keep existing cached session on transient network/server errors.
         return;
       }
       const data = await res.json();
       if (!data?.authenticated) {
-        setCloudUser(null);
+        try {
+          window.localStorage.removeItem(CLOUD_CACHE_KEY);
+        } catch {
+          // Ignore storage errors.
+        }
+        if (cloudUserRef.current) {
+          setCloudUser(null);
+          setState(buildSeededInitialState());
+        } else {
+          setCloudUser(null);
+        }
         return;
       }
 
-      setCloudUser(data.user as CloudUser);
+      const nextUser = data.user as CloudUser;
       const nextChildren: ChildProfile[] = data.children ?? [];
-      setState({
+      const nextState: DemoState = {
         activeChildId: nextChildren[0]?.id ?? "",
         children: nextChildren,
         rewards: data.rewards ?? [],
@@ -441,35 +457,66 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
         drills: data.drills ?? [],
         mistakeQueue: data.mistakeQueue ?? {},
         activityLog: data.activityLog ?? [],
-      });
+      };
+      setCloudUser(nextUser);
+      setState(nextState);
+      try {
+        window.localStorage.setItem(
+          CLOUD_CACHE_KEY,
+          JSON.stringify({ user: nextUser, state: nextState })
+        );
+      } catch {
+        // Ignore storage quota errors.
+      }
     } catch {
-      setCloudUser(null);
+      // Keep existing cached session on transient network blips.
     } finally {
       setCloudLoading(false);
     }
   }, []);
 
-  // Hydrate local demo state first, then overlay live Supabase state if signed in.
+  // Hydrate cached cloud session (or local demo state) immediately, then refresh live Supabase state.
   useEffect(() => {
+    let hydratedCloud = false;
+    const hasAuthCookie =
+      typeof document !== "undefined" && document.cookie.includes("sb-");
+
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<DemoState>;
-        if (parsed && Array.isArray(parsed.children) && Array.isArray(parsed.rewards)) {
-          const fallback = buildSeededInitialState();
-          setState({
-            activeChildId: parsed.activeChildId ?? fallback.activeChildId,
-            children: parsed.children,
-            rewards: parsed.rewards,
-            redemptions: Array.isArray(parsed.redemptions) ? parsed.redemptions : [],
-            linkCodes: Array.isArray(parsed.linkCodes) ? parsed.linkCodes : [],
-            drills: Array.isArray(parsed.drills) ? parsed.drills : [],
-            mistakeQueue:
-              parsed.mistakeQueue && typeof parsed.mistakeQueue === "object"
-                ? parsed.mistakeQueue
-                : {},
-            activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog : [],
-          });
+      if (isSupabaseConfigured()) {
+        const cachedRaw = window.localStorage.getItem(CLOUD_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw) as {
+            user?: CloudUser;
+            state?: DemoState;
+          };
+          if (cached?.user?.id && cached?.state && Array.isArray(cached.state.children)) {
+            setCloudUser(cached.user);
+            setState(cached.state);
+            hydratedCloud = true;
+          }
+        }
+      }
+
+      if (!hydratedCloud && !hasAuthCookie) {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<DemoState>;
+          if (parsed && Array.isArray(parsed.children) && Array.isArray(parsed.rewards)) {
+            const fallback = buildSeededInitialState();
+            setState({
+              activeChildId: parsed.activeChildId ?? fallback.activeChildId,
+              children: parsed.children,
+              rewards: parsed.rewards,
+              redemptions: Array.isArray(parsed.redemptions) ? parsed.redemptions : [],
+              linkCodes: Array.isArray(parsed.linkCodes) ? parsed.linkCodes : [],
+              drills: Array.isArray(parsed.drills) ? parsed.drills : [],
+              mistakeQueue:
+                parsed.mistakeQueue && typeof parsed.mistakeQueue === "object"
+                  ? parsed.mistakeQueue
+                  : {},
+              activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog : [],
+            });
+          }
         }
       }
     } catch {
@@ -485,18 +532,23 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
 
   // Persist local demo state only when NOT in Cloud Mode.
   useEffect(() => {
-    if (!hydrated || isCloudMode) return;
+    if (!hydrated || isCloudMode || cloudLoading) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Ignore storage quota errors.
     }
-  }, [state, hydrated, isCloudMode]);
+  }, [state, hydrated, isCloudMode, cloudLoading]);
 
   const signOutCloud = useCallback(async () => {
     const supabase = createClient();
     if (supabase) {
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: "local" });
+    }
+    try {
+      window.localStorage.removeItem(CLOUD_CACHE_KEY);
+    } catch {
+      // Ignore storage errors.
     }
     setCloudUser(null);
     setState(buildSeededInitialState());

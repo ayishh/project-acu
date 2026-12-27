@@ -11,7 +11,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function AppHeader() {
   const { lang, t } = useLanguage();
-  const { cloudUser, signOutCloud } = useDemoStore();
+  const { cloudUser, cloudLoading, signOutCloud } = useDemoStore();
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,6 +34,8 @@ export function AppHeader() {
         { href: "/parent", label: t.nav.parent },
         { href: "/parent/link", label: t.nav.linkChild },
       ]
+    : cloudLoading
+    ? []
     : [
         { href: "/", label: t.nav.home },
         { href: "/child", label: t.nav.child },
