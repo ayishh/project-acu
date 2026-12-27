@@ -130,6 +130,12 @@ export default function LoginPage() {
         }
       }
 
+      if (data.session) {
+        await refreshCloudState();
+        router.push(role === "child" ? "/child" : "/parent");
+        return;
+      }
+
       setMessage("Account created! Check your email if confirmation is enabled, or sign in.");
       setMode("signin");
     } finally {

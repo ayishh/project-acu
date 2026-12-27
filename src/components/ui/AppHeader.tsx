@@ -10,7 +10,7 @@ import { LangToggle } from "./LangToggle";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function AppHeader() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { cloudUser, signOutCloud } = useDemoStore();
   const pathname = usePathname();
   const router = useRouter();
@@ -19,16 +19,33 @@ export function AppHeader() {
 
   if (pathname.startsWith("/child/drill")) return null;
 
-  const navItems = [
-    { href: "/", label: t.nav.home },
-    { href: "/child", label: t.nav.child },
-    { href: "/parent", label: t.nav.parent },
-    { href: "/parent/link", label: t.nav.linkChild },
-    ...(supabaseReady && !cloudUser ? [{ href: "/login", label: "Sign In" }] : []),
-  ];
+  const isChild = cloudUser?.role === "child";
+  const isParent = cloudUser?.role === "parent";
+  const brandHref = isChild ? "/child" : isParent ? "/parent" : "/";
+
+  const navItems = isChild
+    ? [
+        { href: "/child", label: t.nav.child },
+        { href: "/child/drill", label: lang === "bm" ? "Latihan" : "Daily Drill" },
+        { href: "/child/link", label: lang === "bm" ? "Paut Ibu Bapa" : "Pair Parent" },
+      ]
+    : isParent
+    ? [
+        { href: "/parent", label: t.nav.parent },
+        { href: "/parent/link", label: t.nav.linkChild },
+      ]
+    : [
+        { href: "/", label: t.nav.home },
+        { href: "/child", label: t.nav.child },
+        { href: "/parent", label: t.nav.parent },
+        { href: "/parent/link", label: t.nav.linkChild },
+        ...(supabaseReady ? [{ href: "/login", label: "Sign In" }] : []),
+      ];
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
+    if (href === "/" || href === "/child" || href === "/parent") {
+      return pathname === href;
+    }
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -42,7 +59,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-40 bg-[#E0E5EC]/90 backdrop-blur-md pt-safe">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-4">
         <Link
-          href="/"
+          href={brandHref}
           className="group flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC]"
         >
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6C63FF] text-white shadow-[5px_5px_10px_rgb(163_177_198_/_0.6),-4px_-4px_9px_rgb(255_255_255_/_0.5)] transition-transform duration-300 group-hover:scale-105">

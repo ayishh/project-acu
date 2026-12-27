@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   BarChart3,
@@ -28,8 +29,10 @@ type ParentTab = "topics" | "report" | "activity" | "rewards";
 
 export default function ParentDashboardPage() {
   const { lang, t } = useLanguage();
+  const router = useRouter();
   const {
     state,
+    cloudUser,
     toggleActiveNode,
     createReward,
     toggleRewardActive,
@@ -43,6 +46,16 @@ export default function ParentDashboardPage() {
     linkedChildren[0]?.id ?? state.children[0]?.id ?? ""
   );
   const [activeTab, setActiveTab] = useState<ParentTab>("topics");
+
+  useEffect(() => {
+    if (cloudUser?.role === "child") {
+      router.replace("/child");
+    }
+  }, [cloudUser, router]);
+
+  if (cloudUser?.role === "child") {
+    return null;
+  }
 
   const activeChild =
     linkedChildren.find((c) => c.id === selectedId) ?? linkedChildren[0];
@@ -101,10 +114,12 @@ export default function ParentDashboardPage() {
               {t.parent.linkAnother}
             </NeuButton>
           </Link>
-          <NeuButton variant="secondary" size="sm" onClick={resetDemo}>
-            <RotateCcw className="h-4 w-4" />
-            {t.resetDemo}
-          </NeuButton>
+          {!cloudUser && (
+            <NeuButton variant="secondary" size="sm" onClick={resetDemo}>
+              <RotateCcw className="h-4 w-4" />
+              {t.resetDemo}
+            </NeuButton>
+          )}
         </div>
       </div>
 

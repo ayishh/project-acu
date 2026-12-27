@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -18,7 +20,20 @@ import { useDemoStore } from "@/lib/demo/store";
 
 export default function HomePage() {
   const { t } = useLanguage();
-  const { state, setActiveChild } = useDemoStore();
+  const router = useRouter();
+  const { state, cloudUser, setActiveChild } = useDemoStore();
+
+  useEffect(() => {
+    if (cloudUser?.role === "child") {
+      router.replace("/child");
+    } else if (cloudUser?.role === "parent") {
+      router.replace("/parent");
+    }
+  }, [cloudUser, router]);
+
+  if (cloudUser) {
+    return null;
+  }
 
   const naddine = state.children.find((c) => c.id === "child-naddine");
   const adam = state.children.find((c) => c.id === "child-adam");

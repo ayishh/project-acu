@@ -2,37 +2,63 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Home, QrCode, ShieldCheck } from "lucide-react";
+import { BookOpen, Home, Play, QrCode, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { useDemoStore } from "@/lib/demo/store";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const { cloudUser } = useDemoStore();
 
   // Hide during active drill so children don't exit accidentally by thumb tap.
   if (pathname.startsWith("/child/drill")) {
     return null;
   }
 
-  const items = [
-    { href: "/", label: t.nav.home, icon: Home },
-    { href: "/child", label: t.nav.child, icon: BookOpen },
-    { href: "/parent", label: t.nav.parent, icon: ShieldCheck },
-    { href: "/parent/link", label: t.nav.linkChild, icon: QrCode },
-  ];
+  const isChild = cloudUser?.role === "child";
+  const isParent = cloudUser?.role === "parent";
+
+  const items = isChild
+    ? [
+        { href: "/child", label: t.nav.child, icon: BookOpen },
+        { href: "/child/drill", label: lang === "bm" ? "Latihan" : "Drill", icon: Play },
+        { href: "/child/link", label: lang === "bm" ? "Pautan" : "Pair", icon: QrCode },
+      ]
+    : isParent
+    ? [
+        { href: "/parent", label: t.nav.parent, icon: ShieldCheck },
+        { href: "/parent/link", label: t.nav.linkChild, icon: QrCode },
+      ]
+    : [
+        { href: "/", label: t.nav.home, icon: Home },
+        { href: "/child", label: t.nav.child, icon: BookOpen },
+        { href: "/parent", label: t.nav.parent, icon: ShieldCheck },
+        { href: "/parent/link", label: t.nav.linkChild, icon: QrCode },
+      ];
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    if (href === "/parent") return pathname === "/parent";
+    if (href === "/" || href === "/child" || href === "/parent") {
+      return pathname === href;
+    }
     return pathname === href || pathname.startsWith(`${href}/`);
   };
+
+  const gridClasses =
+    items.length === 2
+      ? "grid-cols-2 max-w-xs"
+      : items.length === 3
+      ? "grid-cols-3 max-w-sm"
+      : "grid-cols-4 max-w-md";
 
   return (
     <nav
       aria-label="Mobile bottom navigation"
       className="fixed inset-x-0 bottom-0 z-40 px-3 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] md:hidden"
     >
-      <div className="mx-auto grid max-w-md grid-cols-4 gap-1.5 rounded-[26px] p-2 neu-extruded bg-[#E0E5EC]/95 backdrop-blur-md">
+      <div
+        className={`mx-auto grid gap-1.5 rounded-[26px] p-2 neu-extruded bg-[#E0E5EC]/95 backdrop-blur-md ${gridClasses}`}
+      >
         {items.map((item) => {
           const active = isActive(item.href);
           const Icon = item.icon;

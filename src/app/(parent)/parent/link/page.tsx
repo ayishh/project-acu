@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Info, UserPlus } from "lucide-react";
 import { NeuCard } from "@/components/ui/NeuCard";
 import { NeuButton } from "@/components/ui/NeuButton";
@@ -13,12 +14,23 @@ import type { ChildProfile } from "@/types";
 
 export default function ParentLinkPage() {
   const { t } = useLanguage();
-  const { redeemLinkCodeAsync } = useDemoStore();
+  const router = useRouter();
+  const { cloudUser, redeemLinkCodeAsync } = useDemoStore();
 
   const [pin, setPin] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [linkedChild, setLinkedChild] = useState<ChildProfile | null>(null);
+
+  useEffect(() => {
+    if (cloudUser?.role === "child") {
+      router.replace("/child");
+    }
+  }, [cloudUser, router]);
+
+  if (cloudUser?.role === "child") {
+    return null;
+  }
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();

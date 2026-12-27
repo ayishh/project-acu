@@ -109,25 +109,27 @@ function ChildHubContent() {
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl p-1.5 neu-inset-sm">
-          {state.children.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                setActiveChild(item.id);
-                setRedeemNotice(null);
-              }}
-              className={`min-h-11 rounded-xl px-4 text-sm font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${
-                item.id === child.id
-                  ? "bg-[#6C63FF] text-white shadow-[3px_3px_6px_rgb(163_177_198_/_0.6),-2px_-2px_5px_rgb(255_255_255_/_0.5)]"
-                  : "text-[#6B7280] hover:text-[#3D4852]"
-              }`}
-            >
-              {item.displayName}
-            </button>
-          ))}
-        </div>
+        {state.children.length > 1 && (
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl p-1.5 neu-inset-sm">
+            {state.children.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveChild(item.id);
+                  setRedeemNotice(null);
+                }}
+                className={`min-h-11 rounded-xl px-4 text-sm font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${
+                  item.id === child.id
+                    ? "bg-[#6C63FF] text-white shadow-[3px_3px_6px_rgb(163_177_198_/_0.6),-2px_-2px_5px_rgb(255_255_255_/_0.5)]"
+                    : "text-[#6B7280] hover:text-[#3D4852]"
+                }`}
+              >
+                {item.displayName}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* HUD Stats Row — stays 3-across on phones so Daily Drill is above the fold */}
