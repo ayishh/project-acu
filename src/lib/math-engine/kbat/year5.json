@@ -1,0 +1,258 @@
+[
+  {
+    "id": "kbat-y5-1a",
+    "nodeCode": "Y5-1.9",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A bookshop prints 120,000 books in January. In February it prints 15,500 fewer books than January. What is the total printed in both months?",
+      "bm": "Sebuah kedai mencetak 120,000 buku pada Januari. Pada Februari, 15,500 buku kurang daripada Januari dicetak. Berapakah jumlah buku kedua-dua bulan?"
+    },
+    "inputType": "mcq",
+    "options": ["104,500", "224,500", "240,000", "255,500"],
+    "correctAnswer": "224,500",
+    "steps": {
+      "en": ["February = 120,000 - 15,500 = 104,500.", "Total = 120,000 + 104,500 = 224,500 books."],
+      "bm": ["Februari = 120,000 - 15,500 = 104,500.", "Jumlah = 120,000 + 104,500 = 224,500 buah buku."]
+    }
+  },
+  {
+    "id": "kbat-y5-1b",
+    "nodeCode": "Y5-1.7",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A school orders 25 cartons of markers. Each carton holds 40 markers. 120 markers are kept in the office and the rest are shared equally among 8 classes. How many markers does each class get?",
+      "bm": "Sekolah menempah 25 karton pen penanda. Setiap karton ada 40 batang. 120 batang disimpan di pejabat dan bakinya dibahagi sama rata kepada 8 kelas. Berapa batang setiap kelas dapat?"
+    },
+    "inputType": "mcq",
+    "options": ["105", "110", "115", "125"],
+    "correctAnswer": "110",
+    "steps": {
+      "en": ["Total = 25 × 40 = 1,000 markers.", "Remaining = 1,000 - 120 = 880.", "Per class = 880 ÷ 8 = 110 markers."],
+      "bm": ["Jumlah = 25 × 40 = 1,000 batang.", "Baki = 1,000 - 120 = 880.", "Setiap kelas = 880 ÷ 8 = 110 batang."]
+    }
+  },
+  {
+    "id": "kbat-y5-2a",
+    "nodeCode": "Y5-2.4",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Hakim has 1 1/2 litres of orange juice. He pours it into glasses holding 1/4 litre each, then drinks 2 glasses. How many full glasses are left?",
+      "bm": "Hakim ada 1 1/2 liter jus oren. Dia menuangkannya ke dalam gelas 1/4 liter setiap satu, lalu minum 2 gelas. Berapa gelas penuh yang tinggal?"
+    },
+    "inputType": "mcq",
+    "options": ["3", "4", "5", "6"],
+    "correctAnswer": "4",
+    "steps": {
+      "en": ["1 1/2 = 6/4 → 6 full glasses.", "6 - 2 = 4 glasses left."],
+      "bm": ["1 1/2 = 6/4 → 6 gelas penuh.", "6 - 2 = 4 gelas tinggal."]
+    }
+  },
+  {
+    "id": "kbat-y5-2b",
+    "nodeCode": "Y5-2.3",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Last month a bakery sold 120 cakes. This month sales grew to 150% of last month. How many MORE cakes were sold this month?",
+      "bm": "Bulan lalu sebuah kedai menjual 120 kek. Bulan ini jualan meningkat kepada 150% daripada bulan lalu. Berapa BIJIKAH kek lebih banyak dijual bulan ini?"
+    },
+    "inputType": "mcq",
+    "options": ["50", "60", "120", "180"],
+    "correctAnswer": "60",
+    "steps": {
+      "en": ["This month = (150/100) × 120 = 180 cakes.", "Difference = 180 - 120 = 60 more cakes."],
+      "bm": ["Bulan ini = (150/100) × 120 = 180 kek.", "Beza = 180 - 120 = 60 kek lebih banyak."]
+    }
+  },
+  {
+    "id": "kbat-y5-3a",
+    "nodeCode": "Y5-3.3",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Farah puts RM4,000 in a savings account at 5% simple interest per year. What is her total balance after 2 years?",
+      "bm": "Farah menyimpan RM4,000 dalam akaun simpanan dengan faedah mudah 5% setahun. Berapakah jumlah baki selepas 2 tahun?"
+    },
+    "inputType": "mcq",
+    "options": ["RM4,200", "RM4,300", "RM4,400", "RM4,500"],
+    "correctAnswer": "RM4,400",
+    "steps": {
+      "en": ["1 year interest = 5% × RM4,000 = RM200.", "2 years interest = RM200 × 2 = RM400.", "Total = RM4,000 + RM400 = RM4,400."],
+      "bm": ["Faedah 1 tahun = 5% × RM4,000 = RM200.", "Faedah 2 tahun = RM200 × 2 = RM400.", "Jumlah = RM4,000 + RM400 = RM4,400."]
+    }
+  },
+  {
+    "id": "kbat-y5-3b",
+    "nodeCode": "Y5-3.4",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A laptop costs RM2,400 by cash. On credit, you pay RM300 deposit plus 10 monthly payments of RM235. How much do you SAVE by paying cash?",
+      "bm": "Sebuah komputer riba berharga RM2,400 secara tunai. Secara kredit, bayar deposit RM300 dan 10 ansuran RM235. Berapakah JIMAT jika bayar tunai?"
+    },
+    "inputType": "mcq",
+    "options": ["RM200", "RM235", "RM250", "RM300"],
+    "correctAnswer": "RM250",
+    "steps": {
+      "en": ["Credit total = RM300 + (10 × RM235) = RM2,650.", "Savings = RM2,650 - RM2,400 = RM250."],
+      "bm": ["Jumlah kredit = RM300 + (10 × RM235) = RM2,650.", "Jimat = RM2,650 - RM2,400 = RM250."]
+    }
+  },
+  {
+    "id": "kbat-y5-4a",
+    "nodeCode": "Y5-4.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A festival starts on 25 February 2024 and ends on 4 March 2024 (inclusive). How many days does it run?",
+      "bm": "Satu festival bermula pada 25 Februari 2024 dan tamat pada 4 Mac 2024 (inklusif). Berapa harikah tempohnya?"
+    },
+    "inputType": "mcq",
+    "options": ["8 days", "9 days", "10 days", "11 days"],
+    "correctAnswer": "9 days",
+    "steps": {
+      "en": ["2024 is a leap year (Feb has 29 days).", "Feb: 29 - 25 + 1 = 5 days.", "Mar: 4 days. Total = 5 + 4 = 9 days."],
+      "bm": ["2024 ialah tahun lompat (Feb ada 29 hari).", "Feb: 29 - 25 + 1 = 5 hari.", "Mac: 4 hari. Jumlah = 5 + 4 = 9 hari."]
+    }
+  },
+  {
+    "id": "kbat-y5-4b",
+    "nodeCode": "Y5-4.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A museum is 1.5 centuries old. A library nearby is 3 decades younger. How many years old is the library?",
+      "bm": "Sebuah muzium berusia 1.5 abad. Sebuah perpustakaan 3 dekad lebih muda. Berapa tahunkah usia perpustakaan itu?"
+    },
+    "inputType": "mcq",
+    "options": ["110 years", "120 years", "130 years", "147 years"],
+    "correctAnswer": "120 years",
+    "steps": {
+      "en": ["1.5 centuries = 150 years.", "3 decades = 30 years.", "Library age = 150 - 30 = 120 years."],
+      "bm": ["1.5 abad = 150 tahun.", "3 dekad = 30 tahun.", "Usia perpustakaan = 150 - 30 = 120 tahun."]
+    }
+  },
+  {
+    "id": "kbat-y5-5a",
+    "nodeCode": "Y5-5.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A runner completes 2.45 km in the morning and 1,850 m in the evening. What is the total distance in km?",
+      "bm": "Seorang pelari berlari 2.45 km pada waktu pagi dan 1,850 m pada waktu petang. Berapakah jumlah jarak dalam km?"
+    },
+    "inputType": "mcq",
+    "options": ["3.3 km", "4.2 km", "4.3 km", "4.35 km"],
+    "correctAnswer": "4.3 km",
+    "steps": {
+      "en": ["Convert 1,850 m to km: 1,850 ÷ 1,000 = 1.85 km.", "Total = 2.45 + 1.85 = 4.3 km."],
+      "bm": ["Tukar 1,850 m kepada km: 1,850 ÷ 1,000 = 1.85 km.", "Jumlah = 2.45 + 1.85 = 4.3 km."]
+    }
+  },
+  {
+    "id": "kbat-y5-5b",
+    "nodeCode": "Y5-5.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A bag of rice weighs 5.2 kg. Mum uses 1,450 g on Saturday and 1.25 kg on Sunday. How many kg remain?",
+      "bm": "Satu beg beras berjisim 5.2 kg. Ibu guna 1,450 g pada Sabtu dan 1.25 kg pada Ahad. Berapa kg baki beras?"
+    },
+    "inputType": "mcq",
+    "options": ["2.4 kg", "2.5 kg", "2.6 kg", "2.7 kg"],
+    "correctAnswer": "2.5 kg",
+    "steps": {
+      "en": ["1,450 g = 1.45 kg.", "Used = 1.45 + 1.25 = 2.7 kg.", "Left = 5.2 - 2.7 = 2.5 kg."],
+      "bm": ["1,450 g = 1.45 kg.", "Diguna = 1.45 + 1.25 = 2.7 kg.", "Baki = 5.2 - 2.7 = 2.5 kg."]
+    }
+  },
+  {
+    "id": "kbat-y5-6a",
+    "nodeCode": "Y5-6.3",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A garden combines a 10 m by 6 m rectangle and a triangle with base 6 m and height 4 m. What is the total area?",
+      "bm": "Sebuah taman menggabungkan segi empat tepat 10 m × 6 m dan segi tiga bertapak 6 m serta tinggi 4 m. Berapakah jumlah luasnya?"
+    },
+    "inputType": "mcq",
+    "options": ["68 m²", "72 m²", "84 m²", "96 m²"],
+    "correctAnswer": "72 m²",
+    "steps": {
+      "en": ["Rectangle area = 10 × 6 = 60 m².", "Triangle area = (1/2) × 6 × 4 = 12 m².", "Total = 60 + 12 = 72 m²."],
+      "bm": ["Luas segi empat = 10 × 6 = 60 m².", "Luas segi tiga = (1/2) × 6 × 4 = 12 m².", "Jumlah = 60 + 12 = 72 m²."]
+    }
+  },
+  {
+    "id": "kbat-y5-6b",
+    "nodeCode": "Y5-6.4",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A wooden sculpture joins a 4 cm cube and a cuboid measuring 6 cm × 4 cm × 5 cm. What is its total volume?",
+      "bm": "Satu arca kayu menggabungkan kubus 4 cm dan kuboid 6 cm × 4 cm × 5 cm. Berapakah jumlah isi padunya?"
+    },
+    "inputType": "mcq",
+    "options": ["164 cm³", "184 cm³", "192 cm³", "204 cm³"],
+    "correctAnswer": "184 cm³",
+    "steps": {
+      "en": ["Cube volume = 4 × 4 × 4 = 64 cm³.", "Cuboid volume = 6 × 4 × 5 = 120 cm³.", "Total = 64 + 120 = 184 cm³."],
+      "bm": ["Isi padu kubus = 4 × 4 × 4 = 64 cm³.", "Isi padu kuboid = 6 × 4 × 5 = 120 cm³.", "Jumlah = 64 + 120 = 184 cm³."]
+    }
+  },
+  {
+    "id": "kbat-y5-7a",
+    "nodeCode": "Y5-7.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "The ratio of blue stickers to gold stickers is 3 : 5. If there are 40 stickers altogether, how many gold stickers are there?",
+      "bm": "Nisbah pelekat biru kepada emas ialah 3 : 5. Jika ada 40 pelekat kesemuanya, berapakah bilangan pelekat emas?"
+    },
+    "inputType": "mcq",
+    "options": ["15", "20", "25", "30"],
+    "correctAnswer": "25",
+    "steps": {
+      "en": ["Total parts = 3 + 5 = 8 parts.", "1 part = 40 ÷ 8 = 5 stickers.", "Gold = 5 × 5 = 25 stickers."],
+      "bm": ["Jumlah bahagian = 3 + 5 = 8 bahagian.", "1 bahagian = 40 ÷ 8 = 5 pelekat.", "Emas = 5 × 5 = 25 pelekat."]
+    }
+  },
+  {
+    "id": "kbat-y5-7b",
+    "nodeCode": "Y5-7.3",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "If 6 mangoes cost RM27, how much do 10 mangoes cost?",
+      "bm": "Jika 6 biji mangga berharga RM27, berapakah harga 10 biji mangga?"
+    },
+    "inputType": "mcq",
+    "options": ["RM40", "RM42", "RM45", "RM48"],
+    "correctAnswer": "RM45",
+    "steps": {
+      "en": ["1 mango = RM27 ÷ 6 = RM4.50.", "10 mangoes = RM4.50 × 10 = RM45."],
+      "bm": ["1 mangga = RM27 ÷ 6 = RM4.50.", "10 mangga = RM4.50 × 10 = RM45."]
+    }
+  },
+  {
+    "id": "kbat-y5-8a",
+    "nodeCode": "Y5-8.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "The mean score of 4 tests is 80. After a 5th test, the mean rises to 82. What was the score on the 5th test?",
+      "bm": "Min markah 4 ujian ialah 80. Selepas ujian ke-5, min naik menjadi 82. Berapakah markah ujian ke-5?"
+    },
+    "inputType": "mcq",
+    "options": ["84", "86", "88", "90"],
+    "correctAnswer": "90",
+    "steps": {
+      "en": ["Total of 4 tests = 4 × 80 = 320.", "Total of 5 tests = 5 × 82 = 410.", "5th test = 410 - 320 = 90."],
+      "bm": ["Jumlah 4 ujian = 4 × 80 = 320.", "Jumlah 5 ujian = 5 × 82 = 410.", "Ujian ke-5 = 410 - 320 = 90."]
+    }
+  },
+  {
+    "id": "kbat-y5-8b",
+    "nodeCode": "Y5-8.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A pie chart of 160 pupils shows 25% walk, 35% take the bus, and the rest go by car. How many pupils go by car?",
+      "bm": "Carta pai bagi 160 murid menunjukkan 25% berjalan, 35% menaiki bas, dan bakinya menaiki kereta. Berapa murid menaiki kereta?"
+    },
+    "inputType": "mcq",
+    "options": ["56", "60", "64", "72"],
+    "correctAnswer": "64",
+    "steps": {
+      "en": ["Car % = 100% - 25% - 35% = 40%.", "Pupils = (40/100) × 160 = 64 pupils."],
+      "bm": ["Peratus kereta = 100% - 25% - 35% = 40%.", "Murid = (40/100) × 160 = 64 orang murid."]
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "name": "Project Naddine — Primary Math",
+  "short_name": "Naddine Math",
+  "description": "Bilingual daily math practice for Malaysian Standard 1 (KP2027) and Standard 5 (KSSR Semakan 2017).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E0E5EC",
+  "theme_color": "#E0E5EC",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

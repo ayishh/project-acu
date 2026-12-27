@@ -1,0 +1,226 @@
+[
+  {
+    "id": "kbat-y1-1a",
+    "nodeCode": "Y1-1.3",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Ali has 12 marbles in two pockets. His left pocket has 5 marbles. How many marbles are in his right pocket?",
+      "bm": "Ali ada 12 biji guli dalam dua poket. Poket kiri ada 5 biji guli. Berapa biji guli dalam poket kanan?"
+    },
+    "inputType": "mcq",
+    "options": ["6", "7", "8", "17"],
+    "correctAnswer": "7",
+    "steps": {
+      "en": ["Whole = 12, one part = 5.", "Missing part = 12 - 5 = 7 marbles."],
+      "bm": ["Keseluruhan = 12, satu bahagian = 5.", "Bahagian hilang = 12 - 5 = 7 biji guli."]
+    }
+  },
+  {
+    "id": "kbat-y1-1b",
+    "nodeCode": "Y1-1.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "In a race, Sara is 3rd. Ben is right behind Sara. What is Ben's position?",
+      "bm": "Dalam satu lumba lari, Sara di tempat ke-3. Ben betul-betul di belakang Sara. Apakah kedudukan Ben?"
+    },
+    "inputType": "mcq",
+    "options": ["2nd / ke-2", "3rd / ke-3", "4th / ke-4", "5th / ke-5"],
+    "correctAnswer": "4th / ke-4",
+    "steps": {
+      "en": ["Right behind 3rd means one place after 3.", "3 + 1 = 4th place."],
+      "bm": ["Di belakang ke-3 bermaksud satu kedudukan selepas 3.", "3 + 1 = tempat ke-4."]
+    }
+  },
+  {
+    "id": "kbat-y1-2a",
+    "nodeCode": "Y1-2.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Mei picked 9 red flowers and 8 yellow flowers. Her teacher gave her 5 more. How many flowers does Mei have now?",
+      "bm": "Mei memetik 9 bunga merah dan 8 bunga kuning. Cikgunya memberi 5 bunga lagi. Berapakah jumlah bunga Mei sekarang?"
+    },
+    "inputType": "mcq",
+    "options": ["17", "20", "22", "24"],
+    "correctAnswer": "22",
+    "steps": {
+      "en": ["First add red and yellow: 9 + 8 = 17.", "Then add 5 more: 17 + 5 = 22 flowers."],
+      "bm": ["Tambah merah dan kuning dahulu: 9 + 8 = 17.", "Kemudian tambah 5 lagi: 17 + 5 = 22 kuntum bunga."]
+    }
+  },
+  {
+    "id": "kbat-y1-2b",
+    "nodeCode": "Y1-2.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A box holds 24 biscuits. Danial eats 6 biscuits and his sister eats 5 biscuits. How many biscuits are left?",
+      "bm": "Sebuah kotak ada 24 keping biskut. Danial makan 6 keping dan kakaknya makan 5 keping. Berapa keping biskut yang tinggal?"
+    },
+    "inputType": "mcq",
+    "options": ["11", "13", "15", "18"],
+    "correctAnswer": "13",
+    "steps": {
+      "en": ["Total eaten = 6 + 5 = 11.", "Left = 24 - 11 = 13 biscuits."],
+      "bm": ["Jumlah dimakan = 6 + 5 = 11.", "Baki = 24 - 11 = 13 keping biskut."]
+    }
+  },
+  {
+    "id": "kbat-y1-3a",
+    "nodeCode": "Y1-3.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Adam has one RM5 note and three RM1 notes. He buys a book for RM6. How much money is left?",
+      "bm": "Adam ada sekeping wang RM5 dan tiga keping RM1. Dia membeli sebuah buku berharga RM6. Berapakah baki wangnya?"
+    },
+    "inputType": "mcq",
+    "options": ["RM1", "RM2", "RM3", "RM4"],
+    "correctAnswer": "RM2",
+    "steps": {
+      "en": ["Total money = RM5 + RM3 = RM8.", "Change = RM8 - RM6 = RM2."],
+      "bm": ["Jumlah wang = RM5 + RM3 = RM8.", "Baki = RM8 - RM6 = RM2."]
+    }
+  },
+  {
+    "id": "kbat-y1-3b",
+    "nodeCode": "Y1-3.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Aina wants to change RM1 into 20 sen coins. How many 20 sen coins will she get?",
+      "bm": "Aina mahu menukar RM1 kepada syiling 20 sen. Berapa keping syiling 20 sen akan dia dapat?"
+    },
+    "inputType": "mcq",
+    "options": ["4", "5", "6", "10"],
+    "correctAnswer": "5",
+    "steps": {
+      "en": ["RM1 = 100 sen.", "Count in 20s: 20, 40, 60, 80, 100 → 5 coins."],
+      "bm": ["RM1 = 100 sen.", "Bilang 20-20: 20, 40, 60, 80, 100 → 5 keping syiling."]
+    }
+  },
+  {
+    "id": "kbat-y1-4a",
+    "nodeCode": "Y1-4.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Rafi uses 2 triangles and 1 square to make a picture. How many straight sides do all 3 shapes have together?",
+      "bm": "Rafi guna 2 segi tiga dan 1 segi empat sama untuk buat gambar. Berapa jumlah semua sisi lurus ketiga-tiga bentuk itu?"
+    },
+    "inputType": "mcq",
+    "options": ["7", "8", "10", "11"],
+    "correctAnswer": "10",
+    "steps": {
+      "en": ["2 triangles = 3 + 3 = 6 sides.", "1 square = 4 sides. Total = 6 + 4 = 10 sides."],
+      "bm": ["2 segi tiga = 3 + 3 = 6 sisi.", "1 segi empat sama = 4 sisi. Jumlah = 6 + 4 = 10 sisi."]
+    }
+  },
+  {
+    "id": "kbat-y1-4b",
+    "nodeCode": "Y1-4.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A pattern goes: Circle, Triangle, Triangle, Circle, Triangle, Triangle, Circle, ? What comes next?",
+      "bm": "Pola bentuk: Bulatan, Segi tiga, Segi tiga, Bulatan, Segi tiga, Segi tiga, Bulatan, ? Apakah bentuk seterusnya?"
+    },
+    "inputType": "mcq",
+    "options": ["Circle / Bulatan", "Triangle / Segi tiga", "Square / Segi empat sama", "Rectangle / Segi empat tepat"],
+    "correctAnswer": "Triangle / Segi tiga",
+    "steps": {
+      "en": ["The repeating group is Circle, Triangle, Triangle.", "After Circle comes Triangle."],
+      "bm": ["Kumpulan berulang ialah Bulatan, Segi tiga, Segi tiga.", "Selepas Bulatan ialah Segi tiga."]
+    }
+  },
+  {
+    "id": "kbat-y1-5a",
+    "nodeCode": "Y1-5.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Today is Wednesday. What day will it be 3 days later?",
+      "bm": "Hari ini hari Rabu. Hari apakah 3 hari lagi?"
+    },
+    "inputType": "mcq",
+    "options": ["Friday / Jumaat", "Saturday / Sabtu", "Sunday / Ahad", "Thursday / Khamis"],
+    "correctAnswer": "Saturday / Sabtu",
+    "steps": {
+      "en": ["Count 3 days after Wednesday: Thu (1), Fri (2), Sat (3)."],
+      "bm": ["Bilang 3 hari selepas Rabu: Khamis (1), Jumaat (2), Sabtu (3)."]
+    }
+  },
+  {
+    "id": "kbat-y1-5b",
+    "nodeCode": "Y1-5.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "Drawing class starts at 2 o'clock and lasts 2 hours. What time does it finish?",
+      "bm": "Kelas melukis bermula pukul 2 dan berlangsung selama 2 jam. Pukul berapakah ia tamat?"
+    },
+    "inputType": "mcq",
+    "options": ["3 o'clock", "4 o'clock", "5 o'clock", "6 o'clock"],
+    "correctAnswer": "4 o'clock",
+    "steps": {
+      "en": ["Add 2 hours to 2 o'clock.", "2 + 2 = 4 o'clock."],
+      "bm": ["Tambah 2 jam kepada pukul 2.", "2 + 2 = pukul 4."]
+    }
+  },
+  {
+    "id": "kbat-y1-6a",
+    "nodeCode": "Y1-6.2",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A blue ribbon is 8 cm long. A red ribbon is 5 cm longer than the blue ribbon. How long is the red ribbon?",
+      "bm": "Reben biru panjangnya 8 cm. Reben merah 5 cm lebih panjang daripada reben biru. Berapakah panjang reben merah?"
+    },
+    "inputType": "mcq",
+    "options": ["3 cm", "12 cm", "13 cm", "14 cm"],
+    "correctAnswer": "13 cm",
+    "steps": {
+      "en": ["Add 5 cm to 8 cm.", "8 + 5 = 13 cm."],
+      "bm": ["Tambah 5 cm kepada 8 cm.", "8 + 5 = 13 cm."]
+    }
+  },
+  {
+    "id": "kbat-y1-6b",
+    "nodeCode": "Y1-6.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A spoon is 6 blocks long. A fork is 8 blocks long. Which is shorter and by how many blocks?",
+      "bm": "Sebatang sudu panjangnya 6 bongkah. Sebatang garpu 8 bongkah. Manakah lebih pendek dan berapa bongkah bezanya?"
+    },
+    "inputType": "mcq",
+    "options": ["Spoon by 2 blocks", "Fork by 2 blocks", "Spoon by 1 block", "Both are equal"],
+    "correctAnswer": "Spoon by 2 blocks",
+    "steps": {
+      "en": ["6 is smaller than 8, so the spoon is shorter.", "Difference: 8 - 6 = 2 blocks."],
+      "bm": ["6 lebih kecil daripada 8, jadi sudu lebih pendek.", "Beza: 8 - 6 = 2 bongkah."]
+    }
+  },
+  {
+    "id": "kbat-y1-7a",
+    "nodeCode": "Y1-7.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A pictograph shows 5 cats, 3 birds, and 6 fish. How many more fish than birds are there?",
+      "bm": "Piktograf menunjukkan 5 kucing, 3 burung, dan 6 ikan. Berapa ekorkah ikan lebih banyak daripada burung?"
+    },
+    "inputType": "mcq",
+    "options": ["1", "2", "3", "4"],
+    "correctAnswer": "3",
+    "steps": {
+      "en": ["Subtract birds from fish: 6 - 3 = 3 more fish."],
+      "bm": ["Tolak bilangan burung daripada ikan: 6 - 3 = 3 ekor ikan lebih."]
+    }
+  },
+  {
+    "id": "kbat-y1-7b",
+    "nodeCode": "Y1-7.1",
+    "tier": "HOTS",
+    "prompt": {
+      "en": "A pictograph shows 4 red cars, 7 blue cars, and 2 green cars. How many cars are there altogether?",
+      "bm": "Piktograf menunjukkan 4 kereta merah, 7 kereta biru, dan 2 kereta hijau. Berapakah jumlah semua kereta?"
+    },
+    "inputType": "mcq",
+    "options": ["11", "12", "13", "14"],
+    "correctAnswer": "13",
+    "steps": {
+      "en": ["Add all cars: 4 + 7 + 2 = 13 cars."],
+      "bm": ["Tambah semua kereta: 4 + 7 + 2 = 13 buah kereta."]
+    }
+  }
+]

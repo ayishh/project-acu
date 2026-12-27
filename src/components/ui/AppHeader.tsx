@@ -1,0 +1,125 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, Plus, X, Sparkles, Database } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { LangToggle } from "./LangToggle";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+
+export function AppHeader() {
+  const { t } = useLanguage();
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const supabaseReady = isSupabaseConfigured();
+
+  const navItems = [
+    { href: "/", label: t.nav.home },
+    { href: "/child", label: t.nav.child },
+    { href: "/parent", label: t.nav.parent },
+    { href: "/parent/link", label: t.nav.linkChild },
+    ...(supabaseReady ? [{ href: "/login", label: "Sign In" }] : []),
+  ];
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 bg-[#E0E5EC]/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-8">
+        <Link
+          href="/"
+          className="group flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC]"
+        >
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6C63FF] text-white shadow-[5px_5px_10px_rgb(163_177_198_/_0.6),-4px_-4px_9px_rgb(255_255_255_/_0.5)] transition-transform duration-300 group-hover:scale-105">
+            <Plus className="h-6 w-6 stroke-[3]" />
+          </span>
+          <span className="flex flex-col">
+            <span className="font-display text-lg font-extrabold leading-tight tracking-tight text-[#3D4852]">
+              {t.appName}
+            </span>
+            <span className="hidden text-xs font-medium text-[#6B7280] sm:inline">
+              {t.appSubtitle}
+            </span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-2 md:flex" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`min-h-11 inline-flex items-center rounded-2xl px-4 text-sm font-semibold transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC] ${
+                isActive(item.href)
+                  ? "neu-inset-sm text-[#6C63FF]"
+                  : "text-[#3D4852] hover:neu-extruded-sm hover:-translate-y-0.5"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <span
+            className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold neu-inset-sm lg:inline-flex"
+            title={supabaseReady ? t.supabaseMode : t.demoMode}
+          >
+            {supabaseReady ? (
+              <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
+            ) : (
+              <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
+            )}
+            <span className="text-[#3D4852]">
+              {supabaseReady ? t.supabaseMode : t.demoMode}
+            </span>
+          </span>
+
+          <LangToggle />
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex h-12 w-12 items-center justify-center rounded-2xl text-[#3D4852] neu-btn-secondary md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC]"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div className="mx-4 mb-4 rounded-[24px] p-4 neu-extruded md:hidden">
+          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className={`min-h-12 flex items-center rounded-2xl px-4 text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${
+                  isActive(item.href)
+                    ? "neu-inset-sm text-[#6C63FF]"
+                    : "text-[#3D4852] neu-btn-secondary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-2 flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-semibold neu-inset-sm text-[#6B7280]">
+              {supabaseReady ? (
+                <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
+              )}
+              <span>{supabaseReady ? t.supabaseMode : t.demoMode}</span>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
