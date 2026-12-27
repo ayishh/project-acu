@@ -1,4 +1,4 @@
-const CACHE_NAME = "acu-math-v2";
+const CACHE_NAME = "acu-math-v3";
 const STATIC_ASSETS = [
   "/manifest.json",
   "/apple-touch-icon.png",
