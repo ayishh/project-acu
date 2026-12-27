@@ -3,6 +3,7 @@
 import { Activity, AlertTriangle, Gem } from "lucide-react";
 import { NeuCard } from "@/components/ui/NeuCard";
 import { NeuIconWell } from "@/components/ui/NeuIconWell";
+import { MathText } from "@/components/ui/MathText";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getRecentWrongAttempts } from "@/lib/analytics/report-card";
 import type {
@@ -116,15 +117,19 @@ export function ParentActivityLog({
                   </span>
                 </div>
 
-                <p className="text-sm font-semibold text-[#3D4852]">
-                  {entry.prompt[lang]}
+                <p className="text-sm font-semibold leading-relaxed text-[#3D4852]">
+                  <MathText text={entry.prompt[lang]} />
                 </p>
 
-                <p className="text-xs font-medium text-[#6B7280]">
+                <p className="text-xs font-medium leading-relaxed text-[#6B7280]">
                   {t.parent.childPicked}:{" "}
-                  <strong className="text-[#3D4852]">{entry.childAnswer}</strong> ·{" "}
-                  {t.parent.rightAnswer}:{" "}
-                  <strong className="text-[#38B2AC]">{entry.correctAnswer}</strong>
+                  <strong className="text-[#3D4852]">
+                    <MathText text={entry.childAnswer} />
+                  </strong>{" "}
+                  · {t.parent.rightAnswer}:{" "}
+                  <strong className="text-[#38B2AC]">
+                    <MathText text={entry.correctAnswer} />
+                  </strong>
                 </p>
               </div>
             ))}

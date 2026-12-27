@@ -21,6 +21,7 @@ import { DrillProgressBar } from "@/components/drill/DrillProgressBar";
 import { WorkedSolutionCard } from "@/components/drill/WorkedSolutionCard";
 import { ScratchpadDrawer } from "@/components/drill/ScratchpadDrawer";
 import { DrillSummaryCard } from "@/components/drill/DrillSummaryCard";
+import { MathText } from "@/components/ui/MathText";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useDemoStore } from "@/lib/demo/store";
 import { playCompleteFanfare, playCorrectChime } from "@/lib/audio/chime";
@@ -263,8 +264,8 @@ function DrillContent() {
           </div>
 
           <NeuCard padding="md" className="space-y-6">
-            <h2 className="font-display text-xl font-bold leading-snug text-[#3D4852] md:text-2xl">
-              {currentItem.question.prompt[lang]}
+            <h2 className="font-display text-xl font-bold leading-relaxed text-[#3D4852] md:text-2xl">
+              <MathText text={currentItem.question.prompt[lang]} />
             </h2>
 
             {currentItem.question.visual && (
@@ -297,11 +298,11 @@ function DrillContent() {
                     type="button"
                     disabled={answered}
                     onClick={() => handleSelectOption(option)}
-                    className={`min-h-14 rounded-2xl border border-transparent px-5 py-3.5 text-center text-base font-bold transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC] ${
+                    className={`min-h-14 inline-flex items-center justify-center rounded-2xl border border-transparent px-5 py-3.5 text-center text-base font-bold transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC] ${
                       answered ? "cursor-default" : "cursor-pointer hover:-translate-y-0.5 active:translate-y-0.5"
                     } ${stateClasses}`}
                   >
-                    {option}
+                    <MathText text={option} />
                   </button>
                 );
               })}

@@ -1,6 +1,7 @@
 "use client";
 
 import { BookmarkCheck, Lightbulb } from "lucide-react";
+import { MathText } from "@/components/ui/MathText";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import type { GeneratedQuestion } from "@/types";
 
@@ -26,11 +27,15 @@ export function WorkedSolutionCard({
           <p className="font-display text-lg font-extrabold text-[#3D4852]">
             {t.drill.wrongBanner}
           </p>
-          <p className="mt-1 text-xs font-medium text-[#6B7280]">
+          <p className="mt-1 text-xs font-medium leading-relaxed text-[#6B7280]">
             {t.drill.yourAnswer}:{" "}
-            <strong className="text-[#3D4852]">{childAnswer}</strong> ·{" "}
-            {t.drill.correctAnswer}:{" "}
-            <strong className="text-[#38B2AC]">{question.correctAnswer}</strong>
+            <strong className="text-[#3D4852]">
+              <MathText text={childAnswer} />
+            </strong>{" "}
+            · {t.drill.correctAnswer}:{" "}
+            <strong className="text-[#38B2AC]">
+              <MathText text={question.correctAnswer} />
+            </strong>
           </p>
         </div>
       </div>
@@ -48,7 +53,9 @@ export function WorkedSolutionCard({
               <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6C63FF] text-xs font-bold text-white">
                 {idx + 1}
               </span>
-              <span className="leading-relaxed">{step}</span>
+              <span className="leading-relaxed">
+                <MathText text={step} />
+              </span>
             </li>
           ))}
         </ol>
