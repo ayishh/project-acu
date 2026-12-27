@@ -8,7 +8,7 @@ import { useDemoStore } from "@/lib/demo/store";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const { cloudUser, cloudLoading } = useDemoStore();
 
   // Hide during active drill so children don't exit accidentally by thumb tap,
@@ -23,8 +23,8 @@ export function MobileBottomNav() {
   const items = isChild
     ? [
         { href: "/child", label: t.nav.child, icon: BookOpen },
-        { href: "/child/drill", label: lang === "bm" ? "Latihan" : "Drill", icon: Play },
-        { href: "/child/link", label: lang === "bm" ? "Pautan" : "Pair", icon: QrCode },
+        { href: "/child/drill", label: t.child.drillShort, icon: Play },
+        { href: "/child/link", label: t.child.pairShort, icon: QrCode },
       ]
     : isParent
     ? [

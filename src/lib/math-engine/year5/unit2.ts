@@ -28,7 +28,7 @@ export function generateYear5Unit2(
         tier,
         prompt: {
           en: `Calculate: ${num}/${den} × ${whole}`,
-          bm: `Kira: ${num}/${den} × ${whole}`,
+          bm: `Hitung: ${num}/${den} × ${whole}`,
         },
         inputType: "mcq",
         options: buildUniqueOptions(
@@ -69,7 +69,7 @@ export function generateYear5Unit2(
       tier,
       prompt: {
         en: `Calculate: ${wholePart} ${num}/${den} × ${mult}`,
-        bm: `Kira: ${wholePart} ${num}/${den} × ${mult}`,
+        bm: `Hitung: ${wholePart} ${num}/${den} × ${mult}`,
       },
       inputType: "mcq",
       options: buildUniqueOptions(

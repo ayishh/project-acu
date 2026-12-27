@@ -9,12 +9,14 @@ import { NeuButton } from "@/components/ui/NeuButton";
 import { NeuInput } from "@/components/ui/NeuInput";
 import { NeuIconWell } from "@/components/ui/NeuIconWell";
 import { useDemoStore } from "@/lib/demo/store";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/client";
 import type { SchoolYear, UserRole } from "@/types";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useLanguage();
   const { refreshCloudState } = useDemoStore();
   const configured = isSupabaseConfigured();
 
@@ -37,7 +39,7 @@ export default function LoginPage() {
           </NeuIconWell>
           <div className="space-y-2">
             <h1 className="font-display text-3xl font-extrabold text-[#3D4852]">
-              Running in Local Demo Mode
+              {t.auth.demoTitle}
             </h1>
             <p className="mx-auto max-w-lg text-sm leading-relaxed text-[#6B7280]">
               Supabase cloud keys are not set yet. Copy{" "}
@@ -60,12 +62,12 @@ export default function LoginPage() {
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link href="/child">
               <NeuButton variant="primary">
-                Open Child Hub
+                {t.auth.demoOpenChild}
                 <ArrowRight className="h-4 w-4" />
               </NeuButton>
             </Link>
             <Link href="/parent">
-              <NeuButton variant="secondary">Open Parent Dashboard</NeuButton>
+              <NeuButton variant="secondary">{t.auth.demoOpenParent}</NeuButton>
             </Link>
           </div>
         </NeuCard>
@@ -82,7 +84,7 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       if (!supabase) {
-        setError("Supabase client is unavailable.");
+        setError(t.auth.supabaseUnavailable);
         return;
       }
 
@@ -136,7 +138,7 @@ export default function LoginPage() {
         return;
       }
 
-      setMessage("Account created! Check your email if confirmation is enabled, or sign in.");
+      setMessage(t.auth.accountCreatedNotice);
       setMode("signin");
     } finally {
       setBusy(false);
@@ -152,11 +154,9 @@ export default function LoginPage() {
           </NeuIconWell>
           <div>
             <h1 className="font-display text-2xl font-extrabold text-[#3D4852]">
-              {mode === "signin" ? "Sign In" : "Create Account"}
+              {mode === "signin" ? t.auth.signIn : t.auth.createAccount}
             </h1>
-            <p className="text-xs text-[#6B7280]">
-              Sync daily drills and rewards across parent and child devices.
-            </p>
+            <p className="text-xs text-[#6B7280]">{t.auth.subtitle}</p>
           </div>
         </div>
 
@@ -170,7 +170,7 @@ export default function LoginPage() {
                 : "text-[#6B7280] hover:text-[#3D4852]"
             }`}
           >
-            Sign In
+            {t.auth.signIn}
           </button>
           <button
             type="button"
@@ -181,7 +181,7 @@ export default function LoginPage() {
                 : "text-[#6B7280] hover:text-[#3D4852]"
             }`}
           >
-            Sign Up
+            {t.auth.signUp}
           </button>
         </div>
 
@@ -190,12 +190,12 @@ export default function LoginPage() {
             <>
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-                  Display Name
+                  {t.auth.displayName}
                 </label>
                 <NeuInput
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="e.g. Naddine or Parent"
+                  placeholder={t.auth.displayNamePlaceholder}
                   required
                 />
               </div>
@@ -211,7 +211,7 @@ export default function LoginPage() {
                   }`}
                 >
                   <ShieldCheck className="h-4 w-4" />
-                  Parent
+                  {t.auth.roleParent}
                 </button>
                 <button
                   type="button"
@@ -223,7 +223,7 @@ export default function LoginPage() {
                   }`}
                 >
                   <UserPlus className="h-4 w-4" />
-                  Child
+                  {t.auth.roleChild}
                 </button>
               </div>
 
@@ -238,7 +238,7 @@ export default function LoginPage() {
                         : "neu-btn-secondary text-[#3D4852]"
                     }`}
                   >
-                    Standard 1 (KP2027)
+                    {t.auth.std1Option}
                   </button>
                   <button
                     type="button"
@@ -249,7 +249,7 @@ export default function LoginPage() {
                         : "neu-btn-secondary text-[#3D4852]"
                     }`}
                   >
-                    Standard 5 (KSSR)
+                    {t.auth.std5Option}
                   </button>
                 </div>
               )}
@@ -258,27 +258,27 @@ export default function LoginPage() {
 
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-              Email
+              {t.auth.email}
             </label>
             <NeuInput
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@example.com"
+              placeholder={t.auth.emailPlaceholder}
               required
             />
           </div>
 
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-              Password
+              {t.auth.password}
             </label>
             <NeuInput
               type="password"
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 6 characters"
+              placeholder={t.auth.passwordPlaceholder}
               required
             />
           </div>
@@ -302,7 +302,11 @@ export default function LoginPage() {
             disabled={busy}
           >
             <LogIn className="h-5 w-5" />
-            {busy ? "Please wait..." : mode === "signin" ? "Sign In" : "Create Account"}
+            {busy
+              ? t.auth.pleaseWait
+              : mode === "signin"
+              ? t.auth.signIn
+              : t.auth.createAccount}
           </NeuButton>
         </form>
       </NeuCard>

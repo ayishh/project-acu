@@ -91,7 +91,7 @@ export default function HomePage() {
                     10
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
-                    Q / day
+                    {t.landing.qPerDay}
                   </span>
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default function HomePage() {
                   <ShieldCheck className="h-7 w-7 text-[#6C63FF]" />
                 </NeuIconWell>
                 <span className="rounded-full px-3 py-1 text-xs font-bold text-[#6B7280] neu-inset-sm">
-                  {state.children.filter((c) => c.linkedToParent).length} linked
+                  {state.children.filter((c) => c.linkedToParent).length} {t.landing.linkedCount}
                 </span>
               </div>
               <div>

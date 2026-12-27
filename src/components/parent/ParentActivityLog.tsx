@@ -69,7 +69,7 @@ export function ParentActivityLog({
                     {item.title[lang]}
                   </p>
                   <p className="text-xs text-[#6B7280]">
-                    {formatShortDate(item.createdAt)} · Score {item.scoreLabel}
+                    {formatShortDate(item.createdAt)} · {t.drill.scoreLabel} {item.scoreLabel}
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-[#38B2AC] neu-extruded-sm">
@@ -109,7 +109,7 @@ export function ParentActivityLog({
                       {entry.nodeCode}
                     </span>
                     <span className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[#6B7280] neu-extruded-sm">
-                      {entry.tier}
+                      {t.tiers[entry.tier]}
                     </span>
                   </div>
                   <span className="text-xs text-[#6B7280]">

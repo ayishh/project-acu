@@ -19,7 +19,7 @@ export function generateYear5Unit3(
         tier,
         prompt: {
           en: `Calculate: ${formatRM(aSen, true)} + ${formatRM(bSen, true)}`,
-          bm: `Kira: ${formatRM(aSen, true)} + ${formatRM(bSen, true)}`,
+          bm: `Hitung: ${formatRM(aSen, true)} + ${formatRM(bSen, true)}`,
         },
         inputType: "mcq",
         options: buildUniqueOptions(
@@ -30,7 +30,7 @@ export function generateYear5Unit3(
         correctAnswer: correct,
         steps: {
           en: [`Align the decimal points and add Ringgit and sen.`, `Total = ${correct}.`],
-          bm: [`Selaraskan titik perpuluhan dan tambah Ringgit dan sen.`, `Jumlah = ${correct}.`],
+          bm: [`Susun titik perpuluhan dalam satu lajur, kemudian tambah Ringgit dan sen.`, `Jumlah = ${correct}.`],
         },
       };
     }
@@ -45,7 +45,7 @@ export function generateYear5Unit3(
       tier,
       prompt: {
         en: `Calculate: ${formatRM(high, true)} - ${formatRM(low, true)}`,
-        bm: `Kira: ${formatRM(high, true)} - ${formatRM(low, true)}`,
+        bm: `Hitung: ${formatRM(high, true)} - ${formatRM(low, true)}`,
       },
       inputType: "mcq",
       options: buildUniqueOptions(
@@ -56,7 +56,7 @@ export function generateYear5Unit3(
       correctAnswer: correct,
       steps: {
         en: [`Align the decimal points and subtract.`, `Difference = ${correct}.`],
-        bm: [`Selaraskan titik perpuluhan dan tolak.`, `Beza = ${correct}.`],
+        bm: [`Susun titik perpuluhan dalam satu lajur, kemudian tolak.`, `Beza = ${correct}.`],
       },
     };
   }
@@ -75,7 +75,7 @@ export function generateYear5Unit3(
       tier,
       prompt: {
         en: `Calculate: RM${baseRM} + RM${unitRM} × ${qty}`,
-        bm: `Kira: RM${baseRM} + RM${unitRM} × ${qty}`,
+        bm: `Hitung: RM${baseRM} + RM${unitRM} × ${qty}`,
       },
       inputType: "mcq",
       options: buildUniqueOptions(

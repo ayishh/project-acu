@@ -10,7 +10,7 @@ import { LangToggle } from "./LangToggle";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function AppHeader() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const { cloudUser, cloudLoading, signOutCloud } = useDemoStore();
   const pathname = usePathname();
   const router = useRouter();
@@ -26,8 +26,8 @@ export function AppHeader() {
   const navItems = isChild
     ? [
         { href: "/child", label: t.nav.child },
-        { href: "/child/drill", label: lang === "bm" ? "Latihan" : "Daily Drill" },
-        { href: "/child/link", label: lang === "bm" ? "Paut Ibu Bapa" : "Pair Parent" },
+        { href: "/child/drill", label: t.child.drillShort },
+        { href: "/child/link", label: t.nav.linkParent },
       ]
     : isParent
     ? [
@@ -41,7 +41,7 @@ export function AppHeader() {
         { href: "/child", label: t.nav.child },
         { href: "/parent", label: t.nav.parent },
         { href: "/parent/link", label: t.nav.linkChild },
-        ...(supabaseReady ? [{ href: "/login", label: "Sign In" }] : []),
+        ...(supabaseReady ? [{ href: "/login", label: t.auth.signIn }] : []),
       ];
 
   const isActive = (href: string) => {
@@ -99,7 +99,7 @@ export function AppHeader() {
               type="button"
               onClick={handleSignOut}
               className="hidden min-h-10 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-[#3D4852] neu-btn-secondary cursor-pointer lg:inline-flex"
-              title="Sign Out"
+              title={t.auth.signOut}
             >
               <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
               <span>{cloudUser.displayName}</span>
@@ -159,7 +159,9 @@ export function AppHeader() {
                 className="mt-2 min-h-12 flex items-center justify-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold text-[#3D4852] neu-btn-secondary cursor-pointer"
               >
                 <LogOut className="h-4 w-4 text-[#6B7280]" />
-                <span>Sign Out ({cloudUser.displayName})</span>
+                <span>
+                  {t.auth.signOut} ({cloudUser.displayName})
+                </span>
               </button>
             ) : (
               <div className="mt-2 flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-semibold neu-inset-sm text-[#6B7280]">

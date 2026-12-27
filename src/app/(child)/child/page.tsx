@@ -43,13 +43,11 @@ function ChildHubContent() {
     return (
       <NeuCard padding="lg" className="mx-auto max-w-xl text-center space-y-4">
         <h1 className="font-display text-2xl font-bold text-[#3D4852]">
-          No child profile loaded
+          {t.child.noProfileTitle}
         </h1>
-        <p className="text-sm text-[#6B7280]">
-          Sign in with a child account or switch back to Local Demo Mode.
-        </p>
+        <p className="text-sm text-[#6B7280]">{t.child.noProfileBody}</p>
         <Link href="/login">
-          <NeuButton variant="primary">Sign In</NeuButton>
+          <NeuButton variant="primary">{t.auth.signIn}</NeuButton>
         </Link>
       </NeuCard>
     );

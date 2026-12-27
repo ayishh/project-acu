@@ -117,7 +117,7 @@ export function generateYear1Unit1(
         bm:
           missing === "whole"
             ? `Lihat ikatan nombor ini. ${left} dan ${right} menjadi nombor berapa?`
-            : `Lihat ikatan nombor ini. Cari bahagian yang hilang untuk menjadi ${whole}.`,
+            : `Lihat ikatan nombor ini. Cari nombor yang tertinggal untuk melengkapkan ${whole}.`,
       },
       inputType: "mcq",
       options: buildUniqueOptions(correct, distractors, (a) => String(Math.max(0, (answerNum + a) % 19))),

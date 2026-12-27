@@ -42,8 +42,8 @@ export function generateYear1Unit2(
           ? [`Count up from ${a} to ${sum}, or subtract: ${sum} - ${a} = ${b}.`]
           : [`Start at ${a}.`, `Count on ${b} steps: ${a} + ${b} = ${sum}.`],
         bm: isMissing
-          ? [`Bilang naik dari ${a} ke ${sum}, atau tolak: ${sum} - ${a} = ${b}.`]
-          : [`Mula dari ${a}.`, `Bilang tambah ${b} langkah: ${a} + ${b} = ${sum}.`],
+          ? [`Bilang terus dari ${a} hingga ${sum}, atau tolak: ${sum} - ${a} = ${b}.`]
+          : [`Mula dari ${a}.`, `Bilang terus ${b} langkah: ${a} + ${b} = ${sum}.`],
       },
     };
   }
@@ -72,7 +72,7 @@ export function generateYear1Unit2(
       correctAnswer: correct,
       steps: {
         en: [`Start at ${a}.`, `Count back ${b} steps: ${a} - ${b} = ${diff}.`],
-        bm: [`Mula dari ${a}.`, `Bilang turun ${b} langkah: ${a} - ${b} = ${diff}.`],
+        bm: [`Mula dari ${a}.`, `Bilang mengundur ${b} langkah: ${a} - ${b} = ${diff}.`],
       },
     };
   }

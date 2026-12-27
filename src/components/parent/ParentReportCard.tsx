@@ -80,7 +80,7 @@ export function ParentReportCard({
               <div className="flex flex-wrap items-center gap-3">
                 <div className="rounded-xl px-3 py-1.5 text-center neu-extruded-sm min-w-[68px]">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
-                    LOTS
+                    {t.tiers.LOTS}
                   </p>
                   <p className="font-display text-sm font-extrabold text-[#3D4852]">
                     {formatPct(row.lots.pct)}
@@ -89,7 +89,7 @@ export function ParentReportCard({
 
                 <div className="rounded-xl px-3 py-1.5 text-center neu-extruded-sm min-w-[68px]">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
-                    MOTS
+                    {t.tiers.MOTS}
                   </p>
                   <p className="font-display text-sm font-extrabold text-[#3D4852]">
                     {formatPct(row.mots.pct)}
@@ -98,7 +98,7 @@ export function ParentReportCard({
 
                 <div className="rounded-xl px-3 py-1.5 text-center neu-extruded-sm min-w-[68px]">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
-                    HOTS
+                    {t.tiers.HOTS}
                   </p>
                   <p className="font-display text-sm font-extrabold text-[#3D4852]">
                     {formatPct(row.hots.pct)}

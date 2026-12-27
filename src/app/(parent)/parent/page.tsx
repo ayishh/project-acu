@@ -130,10 +130,7 @@ export default function ParentDashboardPage() {
         </p>
         {linkedChildren.length === 0 ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 neu-inset">
-            <p className="text-sm text-[#6B7280]">
-              No children linked yet. Click <strong>+ Link Child</strong> and enter
-              your child&apos;s 6-digit PIN to get started.
-            </p>
+            <p className="text-sm text-[#6B7280]">{t.parent.noLinkedChildren}</p>
             <Link href="/parent/link">
               <NeuButton variant="primary" size="sm">
                 <UserPlus className="h-4 w-4" />

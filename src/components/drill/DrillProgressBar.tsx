@@ -56,7 +56,7 @@ export function DrillProgressBar({
 
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold text-[#3D4852] neu-inset-sm">
             <Gem className="h-3 w-3 text-[#38B2AC]" />
-            {slotType === "retry" ? t.drill.retryRecoveryBadge : tier} · +{gemValue}
+            {slotType === "retry" ? t.drill.retryRecoveryBadge : t.tiers[tier]} · +{gemValue}
           </span>
         </div>
 
@@ -92,7 +92,7 @@ export function DrillProgressBar({
 
         <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-[#3D4852] neu-inset-sm">
           <Gem className="h-3.5 w-3.5 text-[#38B2AC]" />
-          {slotType === "retry" ? t.drill.retryRecoveryBadge : tier} · +{gemValue}
+          {slotType === "retry" ? t.drill.retryRecoveryBadge : t.tiers[tier]} · +{gemValue}
         </span>
       </div>
 

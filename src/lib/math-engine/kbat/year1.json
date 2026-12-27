@@ -5,14 +5,14 @@
     "tier": "HOTS",
     "prompt": {
       "en": "Ali has 12 marbles in two pockets. His left pocket has 5 marbles. How many marbles are in his right pocket?",
-      "bm": "Ali ada 12 biji guli dalam dua poket. Poket kiri ada 5 biji guli. Berapa biji guli dalam poket kanan?"
+      "bm": "Ali ada 12 biji guli di dalam dua poket. Poket kirinya ada 5 biji guli. Berapa biji gulikah yang ada di dalam poket kanannya?"
     },
     "inputType": "mcq",
     "options": ["6", "7", "8", "17"],
     "correctAnswer": "7",
     "steps": {
       "en": ["Whole = 12, one part = 5.", "Missing part = 12 - 5 = 7 marbles."],
-      "bm": ["Keseluruhan = 12, satu bahagian = 5.", "Bahagian hilang = 12 - 5 = 7 biji guli."]
+      "bm": ["Jumlah semua = 12, satu bahagian = 5.", "Nombor yang dicari = 12 - 5 = 7 biji guli."]
     }
   },
   {
@@ -21,7 +21,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "In a race, Sara is 3rd. Ben is right behind Sara. What is Ben's position?",
-      "bm": "Dalam satu lumba lari, Sara di tempat ke-3. Ben betul-betul di belakang Sara. Apakah kedudukan Ben?"
+      "bm": "Dalam satu lumba lari, Sara mendapat tempat ke-3. Ben pula betul-betul di belakang Sara. Tempat ke berapakah Ben?"
     },
     "inputType": "mcq",
     "options": ["2nd / ke-2", "3rd / ke-3", "4th / ke-4", "5th / ke-5"],
@@ -37,7 +37,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "Mei picked 9 red flowers and 8 yellow flowers. Her teacher gave her 5 more. How many flowers does Mei have now?",
-      "bm": "Mei memetik 9 bunga merah dan 8 bunga kuning. Cikgunya memberi 5 bunga lagi. Berapakah jumlah bunga Mei sekarang?"
+      "bm": "Mei memetik 9 kuntum bunga merah dan 8 kuntum bunga kuning. Cikgunya menghadiahkan 5 kuntum bunga lagi. Berapakah jumlah bunga Mei sekarang?"
     },
     "inputType": "mcq",
     "options": ["17", "20", "22", "24"],
@@ -85,14 +85,14 @@
     "tier": "HOTS",
     "prompt": {
       "en": "Aina wants to change RM1 into 20 sen coins. How many 20 sen coins will she get?",
-      "bm": "Aina mahu menukar RM1 kepada syiling 20 sen. Berapa keping syiling 20 sen akan dia dapat?"
+      "bm": "Aina hendak menukar RM1 kepada duit syiling 20 sen. Berapa keping syiling 20 sen yang akan diperolehnya?"
     },
     "inputType": "mcq",
     "options": ["4", "5", "6", "10"],
     "correctAnswer": "5",
     "steps": {
       "en": ["RM1 = 100 sen.", "Count in 20s: 20, 40, 60, 80, 100 → 5 coins."],
-      "bm": ["RM1 = 100 sen.", "Bilang 20-20: 20, 40, 60, 80, 100 → 5 keping syiling."]
+      "bm": ["RM1 = 100 sen.", "Bilang 20 demi 20: 20, 40, 60, 80, 100 → 5 keping syiling."]
     }
   },
   {
@@ -101,7 +101,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "Rafi uses 2 triangles and 1 square to make a picture. How many straight sides do all 3 shapes have together?",
-      "bm": "Rafi guna 2 segi tiga dan 1 segi empat sama untuk buat gambar. Berapa jumlah semua sisi lurus ketiga-tiga bentuk itu?"
+      "bm": "Rafi menggunakan 2 segi tiga dan 1 segi empat sama untuk membuat satu gambar. Berapakah jumlah sisi lurus ketiga-tiga bentuk itu?"
     },
     "inputType": "mcq",
     "options": ["7", "8", "10", "11"],
@@ -181,7 +181,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A spoon is 6 blocks long. A fork is 8 blocks long. Which is shorter and by how many blocks?",
-      "bm": "Sebatang sudu panjangnya 6 bongkah. Sebatang garpu 8 bongkah. Manakah lebih pendek dan berapa bongkah bezanya?"
+      "bm": "Sebatang sudu panjangnya 6 bongkah dan sebatang garpu pula 8 bongkah. Yang manakah lebih pendek dan berapa bongkah bezanya?"
     },
     "inputType": "mcq",
     "options": ["Spoon by 2 blocks", "Fork by 2 blocks", "Spoon by 1 block", "Both are equal"],
@@ -197,14 +197,14 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A pictograph shows 5 cats, 3 birds, and 6 fish. How many more fish than birds are there?",
-      "bm": "Piktograf menunjukkan 5 kucing, 3 burung, dan 6 ikan. Berapa ekorkah ikan lebih banyak daripada burung?"
+      "bm": "Piktograf menunjukkan 5 ekor kucing, 3 ekor burung, dan 6 ekor ikan. Berapa ekorkah lebihnya ikan berbanding burung?"
     },
     "inputType": "mcq",
     "options": ["1", "2", "3", "4"],
     "correctAnswer": "3",
     "steps": {
       "en": ["Subtract birds from fish: 6 - 3 = 3 more fish."],
-      "bm": ["Tolak bilangan burung daripada ikan: 6 - 3 = 3 ekor ikan lebih."]
+      "bm": ["Tolak bilangan burung daripada ikan: 6 - 3 = 3 ekor lebih banyak."]
     }
   },
   {
@@ -213,7 +213,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A pictograph shows 4 red cars, 7 blue cars, and 2 green cars. How many cars are there altogether?",
-      "bm": "Piktograf menunjukkan 4 kereta merah, 7 kereta biru, dan 2 kereta hijau. Berapakah jumlah semua kereta?"
+      "bm": "Piktograf menunjukkan 4 buah kereta merah, 7 buah kereta biru, dan 2 buah kereta hijau. Berapakah jumlah semua kereta?"
     },
     "inputType": "mcq",
     "options": ["11", "12", "13", "14"],

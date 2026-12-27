@@ -11,10 +11,40 @@
     "linkParent": "Link Parent",
     "linkChild": "Link Child"
   },
+  "tiers": {
+    "LOTS": "LOTS",
+    "MOTS": "MOTS",
+    "HOTS": "HOTS"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "createAccount": "Create Account",
+    "subtitle": "Sync daily drills and rewards across parent and child devices.",
+    "displayName": "Display Name",
+    "displayNamePlaceholder": "e.g. Ufaira or Parent",
+    "roleParent": "Parent",
+    "roleChild": "Child",
+    "std1Option": "Standard 1 (KP2027)",
+    "std5Option": "Standard 5 (KSSR)",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "At least 6 characters",
+    "pleaseWait": "Please wait...",
+    "accountCreatedNotice": "Account created! Check your email if confirmation is enabled, or sign in.",
+    "demoTitle": "Running in Local Demo Mode",
+    "demoOpenChild": "Open Child Hub",
+    "demoOpenParent": "Open Parent Dashboard",
+    "supabaseUnavailable": "Supabase client is unavailable."
+  },
   "landing": {
     "badge": "Malaysian Primary Math · EN & BM",
     "title": "Calm 10-minute daily math practice.",
     "subtitle": "Built for Standard 1 (KP2027) and Standard 5 (KSSR Semakan 2017). No timers, clear worked steps, and real-world family rewards.",
+    "qPerDay": "Q / day",
+    "linkedCount": "linked",
     "chooseRole": "Choose a profile to explore",
     "openChild": "Open Child Hub",
     "openParent": "Open Parent Dashboard",
@@ -35,6 +65,8 @@
     "days": "days",
     "gems": "Gems",
     "stars": "Stars",
+    "drillShort": "Drill",
+    "pairShort": "Pair",
     "dailyDrillTitle": "Today's 10-Question Drill",
     "dailyDrillSubtitle": "6 Active Topic · 2 Mistake Review · 2 Stretch Review. No timer stress!",
     "comingNext": "Milestone 4: Interactive Drill Engine coming next",
@@ -56,7 +88,9 @@
     "statusPending": "Pending",
     "statusApproved": "Approved",
     "statusRejected": "Refunded",
-    "noRewardsYet": "No active rewards yet. Ask your parent to add one!"
+    "noRewardsYet": "No active rewards yet. Ask your parent to add one!",
+    "noProfileTitle": "No child profile loaded",
+    "noProfileBody": "Sign in with a child account or switch back to Local Demo Mode."
   },
   "link": {
     "childTitle": "Link Your Parent",
@@ -88,6 +122,7 @@
     "subtitle": "Guide weekly topics, link children, and celebrate real progress.",
     "linkedChildren": "Linked Children",
     "linkAnother": "+ Link Child",
+    "noLinkedChildren": "No children linked yet. Tap + Link Child and enter your child's 6-digit PIN to get started.",
     "statsStreak": "Current Streak",
     "statsGems": "Gems Balance",
     "statsTopics": "Active Topics",

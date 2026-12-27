@@ -5,7 +5,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A bookshop prints 120,000 books in January. In February it prints 15,500 fewer books than January. What is the total printed in both months?",
-      "bm": "Sebuah kedai mencetak 120,000 buku pada Januari. Pada Februari, 15,500 buku kurang daripada Januari dicetak. Berapakah jumlah buku kedua-dua bulan?"
+      "bm": "Sebuah kedai buku mencetak 120,000 buah buku pada bulan Januari. Pada bulan Februari, jumlah yang dicetak adalah 15,500 buah kurang daripada Januari. Berapakah jumlah buku yang dicetak dalam kedua-dua bulan itu?"
     },
     "inputType": "mcq",
     "options": ["104,500", "224,500", "240,000", "255,500"],
@@ -21,7 +21,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A school orders 25 cartons of markers. Each carton holds 40 markers. 120 markers are kept in the office and the rest are shared equally among 8 classes. How many markers does each class get?",
-      "bm": "Sekolah menempah 25 karton pen penanda. Setiap karton ada 40 batang. 120 batang disimpan di pejabat dan bakinya dibahagi sama rata kepada 8 kelas. Berapa batang setiap kelas dapat?"
+      "bm": "Sebuah sekolah menempah 25 kotak pen penanda. Setiap kotak mengandungi 40 batang pen. Sebanyak 120 batang disimpan di pejabat dan bakinya diagihkan sama rata kepada 8 buah kelas. Berapa batangkah pen yang diterima oleh setiap kelas?"
     },
     "inputType": "mcq",
     "options": ["105", "110", "115", "125"],
@@ -37,7 +37,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "Hakim has 1 1/2 litres of orange juice. He pours it into glasses holding 1/4 litre each, then drinks 2 glasses. How many full glasses are left?",
-      "bm": "Hakim ada 1 1/2 liter jus oren. Dia menuangkannya ke dalam gelas 1/4 liter setiap satu, lalu minum 2 gelas. Berapa gelas penuh yang tinggal?"
+      "bm": "Hakim mempunyai 1 1/2 liter jus oren. Dia menuangkannya ke dalam gelas berisipadu 1/4 liter setiap satu, lalu meminum 2 gelas. Berapa gelas penuh jus orenkah yang tinggal?"
     },
     "inputType": "mcq",
     "options": ["3", "4", "5", "6"],
@@ -53,7 +53,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "Last month a bakery sold 120 cakes. This month sales grew to 150% of last month. How many MORE cakes were sold this month?",
-      "bm": "Bulan lalu sebuah kedai menjual 120 kek. Bulan ini jualan meningkat kepada 150% daripada bulan lalu. Berapa BIJIKAH kek lebih banyak dijual bulan ini?"
+      "bm": "Bulan lalu, sebuah kedai kek menjual 120 biji kek. Bulan ini, jualan meningkat kepada 150% daripada bulan lalu. Berapakah lebihan kek yang dijual bulan ini?"
     },
     "inputType": "mcq",
     "options": ["50", "60", "120", "180"],
@@ -69,7 +69,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "Farah puts RM4,000 in a savings account at 5% simple interest per year. What is her total balance after 2 years?",
-      "bm": "Farah menyimpan RM4,000 dalam akaun simpanan dengan faedah mudah 5% setahun. Berapakah jumlah baki selepas 2 tahun?"
+      "bm": "Farah menyimpan RM4,000 dalam akaun simpanan dengan kadar faedah mudah 5% setahun. Berapakah jumlah simpanannya selepas 2 tahun?"
     },
     "inputType": "mcq",
     "options": ["RM4,200", "RM4,300", "RM4,400", "RM4,500"],
@@ -85,7 +85,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A laptop costs RM2,400 by cash. On credit, you pay RM300 deposit plus 10 monthly payments of RM235. How much do you SAVE by paying cash?",
-      "bm": "Sebuah komputer riba berharga RM2,400 secara tunai. Secara kredit, bayar deposit RM300 dan 10 ansuran RM235. Berapakah JIMAT jika bayar tunai?"
+      "bm": "Harga tunai sebuah komputer riba ialah RM2,400. Jika dibeli secara kredit, bayaran deposit ialah RM300 diikuti 10 ansuran bulanan berjumlah RM235. Berapakah wang yang dapat dijimatkan jika dibeli secara tunai?"
     },
     "inputType": "mcq",
     "options": ["RM200", "RM235", "RM250", "RM300"],
@@ -101,7 +101,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A festival starts on 25 February 2024 and ends on 4 March 2024 (inclusive). How many days does it run?",
-      "bm": "Satu festival bermula pada 25 Februari 2024 dan tamat pada 4 Mac 2024 (inklusif). Berapa harikah tempohnya?"
+      "bm": "Sebuah karnival bermula pada 25 Februari 2024 hingga 4 Mac 2024 (termasuk kedua-dua tarikh). Berapa harikah tempoh karnival itu?"
     },
     "inputType": "mcq",
     "options": ["8 days", "9 days", "10 days", "11 days"],
@@ -117,7 +117,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A museum is 1.5 centuries old. A library nearby is 3 decades younger. How many years old is the library?",
-      "bm": "Sebuah muzium berusia 1.5 abad. Sebuah perpustakaan 3 dekad lebih muda. Berapa tahunkah usia perpustakaan itu?"
+      "bm": "Sebuah muzium berusia 1.5 abad, manakala sebuah perpustakaan berhampiran 3 dekad lebih muda. Berapa tahunkah usia perpustakaan itu?"
     },
     "inputType": "mcq",
     "options": ["110 years", "120 years", "130 years", "147 years"],
@@ -149,7 +149,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A bag of rice weighs 5.2 kg. Mum uses 1,450 g on Saturday and 1.25 kg on Sunday. How many kg remain?",
-      "bm": "Satu beg beras berjisim 5.2 kg. Ibu guna 1,450 g pada Sabtu dan 1.25 kg pada Ahad. Berapa kg baki beras?"
+      "bm": "Seguni beras berjisim 5.2 kg. Ibu menggunakan 1,450 g pada hari Sabtu dan 1.25 kg pada hari Ahad. Berapa kg beras yang tinggal?"
     },
     "inputType": "mcq",
     "options": ["2.4 kg", "2.5 kg", "2.6 kg", "2.7 kg"],
@@ -165,7 +165,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A garden combines a 10 m by 6 m rectangle and a triangle with base 6 m and height 4 m. What is the total area?",
-      "bm": "Sebuah taman menggabungkan segi empat tepat 10 m × 6 m dan segi tiga bertapak 6 m serta tinggi 4 m. Berapakah jumlah luasnya?"
+      "bm": "Sebuah taman berbentuk gabungan segi empat tepat (10 m × 6 m) dan segi tiga (tapak 6 m, tinggi 4 m). Hitung jumlah luas taman itu."
     },
     "inputType": "mcq",
     "options": ["68 m²", "72 m²", "84 m²", "96 m²"],
@@ -181,7 +181,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A wooden sculpture joins a 4 cm cube and a cuboid measuring 6 cm × 4 cm × 5 cm. What is its total volume?",
-      "bm": "Satu arca kayu menggabungkan kubus 4 cm dan kuboid 6 cm × 4 cm × 5 cm. Berapakah jumlah isi padunya?"
+      "bm": "Sebuah arca kayu dibina daripada gabungan kubus bersisi 4 cm dan kuboid berukuran 6 cm × 4 cm × 5 cm. Hitung jumlah isi padunya."
     },
     "inputType": "mcq",
     "options": ["164 cm³", "184 cm³", "192 cm³", "204 cm³"],
@@ -197,7 +197,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "The ratio of blue stickers to gold stickers is 3 : 5. If there are 40 stickers altogether, how many gold stickers are there?",
-      "bm": "Nisbah pelekat biru kepada emas ialah 3 : 5. Jika ada 40 pelekat kesemuanya, berapakah bilangan pelekat emas?"
+      "bm": "Nisbah pelekat biru kepada pelekat emas ialah 3 : 5. Jika jumlah keseluruhan ialah 40 keping pelekat, berapakah bilangan pelekat emas?"
     },
     "inputType": "mcq",
     "options": ["15", "20", "25", "30"],
@@ -245,7 +245,7 @@
     "tier": "HOTS",
     "prompt": {
       "en": "A pie chart of 160 pupils shows 25% walk, 35% take the bus, and the rest go by car. How many pupils go by car?",
-      "bm": "Carta pai bagi 160 murid menunjukkan 25% berjalan, 35% menaiki bas, dan bakinya menaiki kereta. Berapa murid menaiki kereta?"
+      "bm": "Carta pai bagi 160 orang murid menunjukkan 25% berjalan kaki, 35% menaiki bas, dan selebihnya menaiki kereta. Berapa orang muridkah yang menaiki kereta?"
     },
     "inputType": "mcq",
     "options": ["56", "60", "64", "72"],
