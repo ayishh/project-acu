@@ -385,26 +385,17 @@ function DrillContent() {
                 )}
               </NeuCard>
 
-              {/* Single Responsive Scratchpad Mount: bottom sheet on phone, sticky side panel on lg+ */}
-              {padOpen && (
-                <>
-                  <button
-                    type="button"
-                    aria-label={t.drill.scratchpadClose}
-                    onClick={() => setPadOpen(false)}
-                    className="fixed inset-0 z-40 bg-[#3D4852]/20 backdrop-blur-[1px] lg:hidden"
-                  />
-                  <div className="fixed inset-x-0 bottom-0 z-50 lg:static lg:z-auto lg:col-span-5">
-                    <ScratchpadDrawer
-                      open={padOpen}
-                      layout="side"
-                      resetSignal={currentItem.attemptId}
-                      onClose={() => setPadOpen(false)}
-                      onDrawUsed={() => setPadUsed(true)}
-                    />
-                  </div>
-                </>
-              )}
+              {/* Kept mounted so finger working persists when toggling back to options */}
+              <div className={padOpen ? "lg:col-span-5" : "hidden"}>
+                <ScratchpadDrawer
+                  open={padOpen}
+                  layout="side"
+                  questionPrompt={currentItem.question.prompt[lang]}
+                  resetSignal={currentItem.attemptId}
+                  onClose={() => setPadOpen(false)}
+                  onDrawUsed={() => setPadUsed(true)}
+                />
+              </div>
             </div>
           </div>
 
