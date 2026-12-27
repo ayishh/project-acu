@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { BookOpen, Home, Play, QrCode, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useDemoStore } from "@/lib/demo/store";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
@@ -12,8 +13,12 @@ export function MobileBottomNav() {
   const { cloudUser, cloudLoading } = useDemoStore();
 
   // Hide during active drill so children don't exit accidentally by thumb tap,
-  // and wait for initial cloud auth check so demo tabs never flash on refresh.
-  if (pathname.startsWith("/child/drill") || (cloudLoading && !cloudUser)) {
+  // and hide while signed out on Supabase cloud mode (or loading auth).
+  if (
+    pathname.startsWith("/child/drill") ||
+    (isSupabaseConfigured() && !cloudUser) ||
+    (cloudLoading && !cloudUser)
+  ) {
     return null;
   }
 

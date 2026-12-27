@@ -24,6 +24,7 @@ import { ParentRewardsManager } from "@/components/parent/ParentRewardsManager";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useDemoStore } from "@/lib/demo/store";
 import { getUnitsForYear } from "@/lib/syllabus/catalog";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 type ParentTab = "topics" | "report" | "activity" | "rewards";
 
@@ -33,6 +34,7 @@ export default function ParentDashboardPage() {
   const {
     state,
     cloudUser,
+    cloudLoading,
     toggleActiveNode,
     createReward,
     toggleRewardActive,
@@ -40,6 +42,7 @@ export default function ParentDashboardPage() {
     resolveRedemption,
     resetDemo,
   } = useDemoStore();
+  const supabaseReady = isSupabaseConfigured();
 
   const linkedChildren = state.children.filter((c) => c.linkedToParent);
   const [selectedId, setSelectedId] = useState<string>(
@@ -50,10 +53,12 @@ export default function ParentDashboardPage() {
   useEffect(() => {
     if (cloudUser?.role === "child") {
       router.replace("/child");
+    } else if (supabaseReady && !cloudLoading && !cloudUser) {
+      router.replace("/login");
     }
-  }, [cloudUser, router]);
+  }, [cloudUser, cloudLoading, supabaseReady, router]);
 
-  if (cloudUser?.role === "child") {
+  if (cloudUser?.role === "child" || (supabaseReady && !cloudUser)) {
     return null;
   }
 

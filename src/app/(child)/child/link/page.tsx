@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 import { ArrowLeft, Check, Copy, RefreshCw, Timer } from "lucide-react";
 import { NeuCard } from "@/components/ui/NeuCard";
 import { NeuButton } from "@/components/ui/NeuButton";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useDemoStore } from "@/lib/demo/store";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type { LinkCodeRecord } from "@/types";
 
 function formatRemaining(ms: number): string {
@@ -19,7 +21,9 @@ function formatRemaining(ms: number): string {
 
 export default function ChildLinkPage() {
   const { t } = useLanguage();
-  const { state, createLinkCodeAsync } = useDemoStore();
+  const router = useRouter();
+  const { state, cloudUser, cloudLoading, createLinkCodeAsync } = useDemoStore();
+  const supabaseReady = isSupabaseConfigured();
 
   const child =
     state.children.find((c) => c.id === state.activeChildId) ??
@@ -28,6 +32,12 @@ export default function ChildLinkPage() {
   const [record, setRecord] = useState<LinkCodeRecord | null>(null);
   const [remainingMs, setRemainingMs] = useState<number>(15 * 60 * 1000);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (supabaseReady && !cloudLoading && !cloudUser) {
+      router.replace("/login");
+    }
+  }, [supabaseReady, cloudLoading, cloudUser, router]);
 
   const generateCode = useCallback(async () => {
     if (!child) return;
@@ -39,7 +49,7 @@ export default function ChildLinkPage() {
   }, [child, createLinkCodeAsync]);
 
   useEffect(() => {
-    if (!child || record) return;
+    if (!child || record || (supabaseReady && !cloudUser)) return;
     const existing = state.linkCodes.find(
       (c) =>
         c.childId === child.id &&
@@ -52,7 +62,7 @@ export default function ChildLinkPage() {
     } else {
       void generateCode();
     }
-  }, [child, generateCode, record, state.linkCodes]);
+  }, [child, generateCode, record, state.linkCodes, supabaseReady, cloudUser]);
 
   useEffect(() => {
     if (!record) return;
@@ -72,6 +82,10 @@ export default function ChildLinkPage() {
       // Fallback ignored if clipboard blocked.
     }
   };
+
+  if (supabaseReady && !cloudUser) {
+    return null;
+  }
 
   const isExpired = remainingMs <= 0;
 

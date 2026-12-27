@@ -34,14 +34,18 @@ export function AppHeader() {
         { href: "/parent", label: t.nav.parent },
         { href: "/parent/link", label: t.nav.linkChild },
       ]
-    : cloudLoading
+    : cloudLoading && supabaseReady
     ? []
+    : supabaseReady
+    ? [
+        { href: "/", label: t.nav.home },
+        { href: "/login", label: t.auth.signIn },
+      ]
     : [
         { href: "/", label: t.nav.home },
         { href: "/child", label: t.nav.child },
         { href: "/parent", label: t.nav.parent },
         { href: "/parent/link", label: t.nav.linkChild },
-        ...(supabaseReady ? [{ href: "/login", label: t.auth.signIn }] : []),
       ];
 
   const isActive = (href: string) => {
@@ -105,19 +109,22 @@ export function AppHeader() {
               <span>{cloudUser.displayName}</span>
               <LogOut className="h-3.5 w-3.5 text-[#6B7280]" />
             </button>
+          ) : supabaseReady ? (
+            !cloudLoading && (
+              <Link
+                href="/login?mode=signup"
+                className="hidden min-h-10 items-center rounded-2xl px-4 text-xs font-bold neu-btn-primary md:inline-flex"
+              >
+                {t.landing.ctaStart}
+              </Link>
+            )
           ) : (
             <span
               className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold neu-inset-sm lg:inline-flex"
-              title={supabaseReady ? t.supabaseMode : t.demoMode}
+              title={t.demoMode}
             >
-              {supabaseReady ? (
-                <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
-              ) : (
-                <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
-              )}
-              <span className="text-[#3D4852]">
-                {supabaseReady ? t.supabaseMode : t.demoMode}
-              </span>
+              <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
+              <span className="text-[#3D4852]">{t.demoMode}</span>
             </span>
           )}
 
@@ -163,14 +170,18 @@ export function AppHeader() {
                   {t.auth.signOut} ({cloudUser.displayName})
                 </span>
               </button>
+            ) : supabaseReady ? (
+              <Link
+                href="/login?mode=signup"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 min-h-12 flex items-center justify-center rounded-2xl px-4 text-sm font-bold neu-btn-primary"
+              >
+                {t.auth.createAccount}
+              </Link>
             ) : (
               <div className="mt-2 flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-semibold neu-inset-sm text-[#6B7280]">
-                {supabaseReady ? (
-                  <Database className="h-3.5 w-3.5 text-[#38B2AC]" />
-                ) : (
-                  <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
-                )}
-                <span>{supabaseReady ? t.supabaseMode : t.demoMode}</span>
+                <Sparkles className="h-3.5 w-3.5 text-[#6C63FF]" />
+                <span>{t.demoMode}</span>
               </div>
             )}
           </nav>

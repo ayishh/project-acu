@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Database, LogIn, ShieldCheck, Sparkles, UserPlus } from "lucide-react";
 import { NeuCard } from "@/components/ui/NeuCard";
 import { NeuButton } from "@/components/ui/NeuButton";
@@ -14,13 +14,15 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/client";
 import type { SchoolYear, UserRole } from "@/types";
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { t } = useLanguage();
-  const { refreshCloudState } = useDemoStore();
+  const { cloudUser, refreshCloudState } = useDemoStore();
   const configured = isSupabaseConfigured();
 
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const initialMode = searchParams.get("mode") === "signup" ? "signup" : "signin";
+  const [mode, setMode] = useState<"signin" | "signup">(initialMode);
   const [role, setRole] = useState<UserRole>("parent");
   const [schoolYear, setSchoolYear] = useState<SchoolYear>(5);
   const [displayName, setDisplayName] = useState("");
@@ -29,6 +31,22 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const requested = searchParams.get("mode");
+    if (requested === "signup") setMode("signup");
+    else if (requested === "signin") setMode("signin");
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (cloudUser) {
+      router.replace(cloudUser.role === "child" ? "/child" : "/parent");
+    }
+  }, [cloudUser, router]);
+
+  if (cloudUser) {
+    return null;
+  }
 
   if (!configured) {
     return (
@@ -311,5 +329,19 @@ export default function LoginPage() {
         </form>
       </NeuCard>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="py-16 text-center text-sm font-semibold text-[#6B7280]">
+          ...
+        </div>
+      }
+    >
+      <LoginContent />
+    </Suspense>
   );
 }

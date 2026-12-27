@@ -10,12 +10,14 @@ import { NeuInput } from "@/components/ui/NeuInput";
 import { NeuIconWell } from "@/components/ui/NeuIconWell";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useDemoStore } from "@/lib/demo/store";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type { ChildProfile } from "@/types";
 
 export default function ParentLinkPage() {
   const { t } = useLanguage();
   const router = useRouter();
-  const { cloudUser, redeemLinkCodeAsync } = useDemoStore();
+  const { cloudUser, cloudLoading, redeemLinkCodeAsync } = useDemoStore();
+  const supabaseReady = isSupabaseConfigured();
 
   const [pin, setPin] = useState("");
   const [busy, setBusy] = useState(false);
@@ -25,10 +27,12 @@ export default function ParentLinkPage() {
   useEffect(() => {
     if (cloudUser?.role === "child") {
       router.replace("/child");
+    } else if (supabaseReady && !cloudLoading && !cloudUser) {
+      router.replace("/login");
     }
-  }, [cloudUser, router]);
+  }, [cloudUser, cloudLoading, supabaseReady, router]);
 
-  if (cloudUser?.role === "child") {
+  if (cloudUser?.role === "child" || (supabaseReady && !cloudUser)) {
     return null;
   }
 

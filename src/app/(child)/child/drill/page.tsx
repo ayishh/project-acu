@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -28,18 +28,23 @@ import { MathText } from "@/components/ui/MathText";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useDemoStore } from "@/lib/demo/store";
 import { playCompleteFanfare, playCorrectChime } from "@/lib/audio/chime";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 function DrillContent() {
   const { lang, t } = useLanguage();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const {
     state,
+    cloudUser,
+    cloudLoading,
     setActiveChild,
     startOrResumeTodayDrill,
     startFreshPracticeDrill,
     submitDrillAnswer,
     startRetryRound,
   } = useDemoStore();
+  const supabaseReady = isSupabaseConfigured();
 
   const [drillId, setDrillId] = useState<string | null>(null);
   const [phase, setPhase] = useState<"main" | "retry-offer" | "retry" | "summary">("main");
@@ -61,9 +66,15 @@ function DrillContent() {
     }
   }, [requestedChild, state.children, setActiveChild]);
 
+  useEffect(() => {
+    if (supabaseReady && !cloudLoading && !cloudUser) {
+      router.replace("/login");
+    }
+  }, [supabaseReady, cloudLoading, cloudUser, router]);
+
   // Initialize or resume today's drill
   useEffect(() => {
-    if (drillId) return;
+    if (drillId || !child || (supabaseReady && !cloudUser)) return;
     const session = startOrResumeTodayDrill(child.id);
     setDrillId(session.id);
 
@@ -74,7 +85,7 @@ function DrillContent() {
       setCurrentIdx(firstUnanswered);
       setPhase("main");
     }
-  }, [child.id, drillId, startOrResumeTodayDrill]);
+  }, [child, drillId, startOrResumeTodayDrill, supabaseReady, cloudUser]);
 
   const drill = state.drills.find((d) => d.id === drillId) ?? null;
 
@@ -170,6 +181,10 @@ function DrillContent() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   });
+
+  if (supabaseReady && !cloudUser) {
+    return null;
+  }
 
   if (!drill) {
     return (

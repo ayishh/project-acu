@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Flame,
   Gem,
@@ -20,13 +20,22 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useDemoStore } from "@/lib/demo/store";
 import { findNodeByCode } from "@/lib/syllabus/catalog";
 import { getLocalDateKey } from "@/lib/drill-queue/scoring";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 function ChildHubContent() {
   const { lang, t } = useLanguage();
-  const { state, setActiveChild, startFreshPracticeDrill, redeemReward } =
+  const router = useRouter();
+  const { state, cloudUser, cloudLoading, setActiveChild, startFreshPracticeDrill, redeemReward } =
     useDemoStore();
   const searchParams = useSearchParams();
   const [redeemNotice, setRedeemNotice] = useState<string | null>(null);
+  const supabaseReady = isSupabaseConfigured();
+
+  useEffect(() => {
+    if (supabaseReady && !cloudLoading && !cloudUser) {
+      router.replace("/login");
+    }
+  }, [supabaseReady, cloudLoading, cloudUser, router]);
 
   useEffect(() => {
     const requested = searchParams.get("child");
@@ -34,6 +43,10 @@ function ChildHubContent() {
       setActiveChild(requested);
     }
   }, [searchParams, state.children, setActiveChild]);
+
+  if (supabaseReady && !cloudUser) {
+    return null;
+  }
 
   const child =
     state.children.find((c) => c.id === state.activeChildId) ??
