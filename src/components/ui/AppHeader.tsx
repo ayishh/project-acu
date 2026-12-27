@@ -17,6 +17,8 @@ export function AppHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const supabaseReady = isSupabaseConfigured();
 
+  if (pathname.startsWith("/child/drill")) return null;
+
   const navItems = [
     { href: "/", label: t.nav.home },
     { href: "/child", label: t.nav.child },

@@ -10,11 +10,13 @@ export function DrillProgressBar({
   total,
   slotType,
   tier,
+  compact = false,
 }: {
   currentIndex: number;
   total: number;
   slotType: DrillSlotType;
   tier: DifficultyTier;
+  compact?: boolean;
 }) {
   const { t } = useLanguage();
   const pct = Math.min(100, Math.round(((currentIndex + 1) / Math.max(1, total)) * 100));
@@ -30,6 +32,43 @@ export function DrillProgressBar({
 
   const gemValue =
     slotType === "retry" ? RETRY_RECOVERY_GEMS : GEMS_BY_TIER[tier];
+
+  if (compact) {
+    return (
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-display font-extrabold text-[#3D4852] shrink-0">
+              {Math.min(currentIndex + 1, total)}/{total}
+            </span>
+            <span
+              className={`truncate rounded-full px-2 py-0.5 text-[11px] font-bold neu-inset-sm ${
+                slotType === "mistake"
+                  ? "text-[#6C63FF]"
+                  : slotType === "spiral" || slotType === "retry"
+                  ? "text-[#38B2AC]"
+                  : "text-[#6B7280]"
+              }`}
+            >
+              {slotLabel}
+            </span>
+          </div>
+
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold text-[#3D4852] neu-inset-sm">
+            <Gem className="h-3 w-3 text-[#38B2AC]" />
+            {slotType === "retry" ? t.drill.retryRecoveryBadge : tier} · +{gemValue}
+          </span>
+        </div>
+
+        <div className="h-2 w-full overflow-hidden rounded-full p-[1px] neu-inset-sm">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-[#6C63FF] to-[#38B2AC] transition-all duration-500 ease-out"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">

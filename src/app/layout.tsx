@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { DemoStoreProvider } from "@/lib/demo/store";
 import { PwaRegistrar } from "@/components/ui/PwaRegistrar";
 import { AppHeader } from "@/components/ui/AppHeader";
+import { AppMain } from "@/components/ui/AppMain";
 import { MobileBottomNav } from "@/components/ui/MobileBottomNav";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -59,9 +60,7 @@ export default function RootLayout({
           <DemoStoreProvider>
             <PwaRegistrar />
             <AppHeader />
-            <main className="mx-auto max-w-5xl px-4 pb-28 pt-4 md:px-6 md:pb-16 md:pt-8">
-              {children}
-            </main>
+            <AppMain>{children}</AppMain>
             <MobileBottomNav />
           </DemoStoreProvider>
         </LanguageProvider>

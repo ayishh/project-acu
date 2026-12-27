@@ -110,12 +110,14 @@ export function ScratchpadDrawer({
   useEffect(() => {
     if (!open) return;
     const id = window.requestAnimationFrame(syncCanvasSize);
+    const timer = window.setTimeout(syncCanvasSize, 150);
     window.addEventListener("resize", syncCanvasSize);
     return () => {
       window.cancelAnimationFrame(id);
+      window.clearTimeout(timer);
       window.removeEventListener("resize", syncCanvasSize);
     };
-  }, [open, syncCanvasSize]);
+  }, [open, layout, syncCanvasSize]);
 
   // Clear pad when advancing to a new question
   useEffect(() => {
@@ -172,7 +174,17 @@ export function ScratchpadDrawer({
   if (!open) return null;
 
   return (
-    <div className="rounded-[32px] p-5 md:p-6 neu-extruded space-y-4">
+    <div
+      className={
+        layout === "side"
+          ? "rounded-t-[32px] lg:rounded-[32px] bg-[#E0E5EC] neu-extruded pb-safe lg:pb-0"
+          : "rounded-[32px] p-5 md:p-6 neu-extruded space-y-4"
+      }
+    >
+      <div className={layout === "side" ? "p-4 lg:p-5 space-y-3" : "space-y-4"}>
+      {layout === "side" && (
+        <div className="mx-auto h-1.5 w-12 rounded-full bg-[#A3B1C6]/60 lg:hidden" />
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="font-display text-sm font-bold text-[#3D4852]">
           {t.drill.scratchpadTitle}
@@ -234,9 +246,10 @@ export function ScratchpadDrawer({
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           className={`w-full cursor-crosshair touch-none ${
-            layout === "side" ? "h-64 sm:h-72 lg:h-[420px]" : "h-52 sm:h-64"
+            layout === "side" ? "h-52 sm:h-64 lg:h-[420px]" : "h-52 sm:h-64"
           }`}
         />
+      </div>
       </div>
     </div>
   );

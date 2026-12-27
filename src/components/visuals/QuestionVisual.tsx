@@ -120,7 +120,7 @@ export function QuestionVisual({
   };
 
   return (
-    <div className="my-4 rounded-[24px] p-4 neu-inset">
+    <div className="my-1 sm:my-2 rounded-[24px] p-3 sm:p-4 neu-inset [&_svg]:max-h-36 sm:[&_svg]:max-h-52 [&_svg]:mx-auto">
       {renderGraphic()}
     </div>
   );
