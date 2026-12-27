@@ -130,45 +130,46 @@ function ChildHubContent() {
         </div>
       </div>
 
-      {/* HUD Stats Row */}
-      <div className="grid gap-6 sm:grid-cols-3">
-        <NeuCard padding="sm" className="flex items-center gap-4">
-          <NeuIconWell>
-            <Flame className="h-7 w-7 text-[#6C63FF]" />
+      {/* HUD Stats Row — stays 3-across on phones so Daily Drill is above the fold */}
+      <div className="grid grid-cols-3 gap-3 sm:gap-5">
+        <NeuCard padding="none" className="flex flex-col items-center gap-2 p-3.5 text-center sm:flex-row sm:p-5 sm:text-left sm:gap-4">
+          <NeuIconWell size="sm" className="sm:h-14 sm:w-14">
+            <Flame className="h-5 w-5 text-[#6C63FF] sm:h-7 sm:w-7" />
           </NeuIconWell>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] sm:text-xs">
               {t.child.streak}
             </p>
-            <p className="font-display text-2xl font-extrabold text-[#3D4852]">
-              {child.currentStreak} {t.child.days}
+            <p className="font-display text-lg font-extrabold text-[#3D4852] sm:text-2xl">
+              {child.currentStreak}
+              <span className="hidden sm:inline"> {t.child.days}</span>
             </p>
           </div>
         </NeuCard>
 
-        <NeuCard padding="sm" className="flex items-center gap-4">
-          <NeuIconWell>
-            <Gem className="h-7 w-7 text-[#38B2AC]" />
+        <NeuCard padding="none" className="flex flex-col items-center gap-2 p-3.5 text-center sm:flex-row sm:p-5 sm:text-left sm:gap-4">
+          <NeuIconWell size="sm" className="sm:h-14 sm:w-14">
+            <Gem className="h-5 w-5 text-[#38B2AC] sm:h-7 sm:w-7" />
           </NeuIconWell>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] sm:text-xs">
               {t.child.gems}
             </p>
-            <p className="font-display text-2xl font-extrabold text-[#3D4852]">
+            <p className="font-display text-lg font-extrabold text-[#3D4852] sm:text-2xl">
               {child.gemsBalance}
             </p>
           </div>
         </NeuCard>
 
-        <NeuCard padding="sm" className="flex items-center gap-4">
-          <NeuIconWell>
-            <Star className="h-7 w-7 text-[#6C63FF]" />
+        <NeuCard padding="none" className="flex flex-col items-center gap-2 p-3.5 text-center sm:flex-row sm:p-5 sm:text-left sm:gap-4">
+          <NeuIconWell size="sm" className="sm:h-14 sm:w-14">
+            <Star className="h-5 w-5 text-[#6C63FF] sm:h-7 sm:w-7" />
           </NeuIconWell>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] sm:text-xs">
               {t.child.stars}
             </p>
-            <p className="font-display text-2xl font-extrabold text-[#3D4852]">
+            <p className="font-display text-lg font-extrabold text-[#3D4852] sm:text-2xl">
               {child.starsTotal}
             </p>
           </div>
@@ -193,12 +194,13 @@ function ChildHubContent() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3 shrink-0">
+          <div className="w-full shrink-0 md:w-auto">
             {isCompletedToday ? (
-              <Link href={`/child/drill?child=${child.id}`}>
+              <Link href={`/child/drill?child=${child.id}`} className="block w-full md:w-auto">
                 <NeuButton
                   variant="teal"
                   size="lg"
+                  className="w-full md:w-auto"
                   onClick={() => startFreshPracticeDrill(child.id)}
                 >
                   <RefreshCw className="h-5 w-5" />
@@ -206,8 +208,8 @@ function ChildHubContent() {
                 </NeuButton>
               </Link>
             ) : (
-              <Link href={`/child/drill?child=${child.id}`}>
-                <NeuButton variant="primary" size="lg">
+              <Link href={`/child/drill?child=${child.id}`} className="block w-full md:w-auto">
+                <NeuButton variant="primary" size="lg" className="w-full md:w-auto">
                   <Play className="h-5 w-5" />
                   {isInProgress
                     ? `${t.drill.continueToday} (${answeredCount}/${todayDrill.totalQs})`

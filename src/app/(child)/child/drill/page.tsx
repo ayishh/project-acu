@@ -167,7 +167,13 @@ function DrillContent() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div
+      className={`mx-auto space-y-5 md:space-y-6 transition-all duration-300 ${
+        padOpen && (phase === "main" || phase === "retry")
+          ? "max-w-5xl"
+          : "max-w-3xl"
+      }`}
+    >
       {/* Top Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
@@ -263,8 +269,18 @@ function DrillContent() {
             </p>
           </div>
 
-          <NeuCard padding="md" className="space-y-6">
-            <h2 className="font-display text-xl font-bold leading-relaxed text-[#3D4852] md:text-2xl">
+          <div
+            className={
+              padOpen
+                ? "grid gap-6 lg:grid-cols-12 lg:items-start"
+                : "space-y-6"
+            }
+          >
+          <NeuCard
+            padding="md"
+            className={`space-y-5 md:space-y-6 ${padOpen ? "lg:col-span-7" : ""}`}
+          >
+            <h2 className="font-display text-lg font-bold leading-relaxed text-[#3D4852] sm:text-xl md:text-2xl">
               <MathText text={currentItem.question.prompt[lang]} />
             </h2>
 
@@ -273,7 +289,7 @@ function DrillContent() {
             )}
 
             {/* Answer Options */}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-4">
               {(currentItem.question.options ?? []).map((option) => {
                 const answered = currentItem.childAnswer !== null;
                 const isSelected = currentItem.childAnswer === option;
@@ -298,8 +314,8 @@ function DrillContent() {
                     type="button"
                     disabled={answered}
                     onClick={() => handleSelectOption(option)}
-                    className={`min-h-14 inline-flex items-center justify-center rounded-2xl border border-transparent px-5 py-3.5 text-center text-base font-bold transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC] ${
-                      answered ? "cursor-default" : "cursor-pointer hover:-translate-y-0.5 active:translate-y-0.5"
+                    className={`min-h-16 inline-flex items-center justify-center rounded-2xl border border-transparent px-5 py-4 text-center text-lg md:text-xl font-bold select-none transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC] ${
+                      answered ? "cursor-default" : "cursor-pointer hover:-translate-y-0.5 active:scale-[0.98]"
                     } ${stateClasses}`}
                   >
                     <MathText text={option} />
@@ -333,7 +349,12 @@ function DrillContent() {
                 )}
 
                 <div className="flex justify-end">
-                  <NeuButton variant="primary" size="lg" onClick={handleNext}>
+                  <NeuButton
+                    variant="primary"
+                    size="lg"
+                    onClick={handleNext}
+                    className="w-full sm:w-auto"
+                  >
                     {currentIdx + 1 < activeList.length
                       ? t.drill.nextQuestion
                       : t.drill.finishDrill}
@@ -344,12 +365,16 @@ function DrillContent() {
             )}
           </NeuCard>
 
-          <ScratchpadDrawer
-            open={padOpen}
-            resetSignal={currentItem.attemptId}
-            onClose={() => setPadOpen(false)}
-            onDrawUsed={() => setPadUsed(true)}
-          />
+          <div className={padOpen ? "lg:col-span-5 lg:sticky lg:top-24" : ""}>
+            <ScratchpadDrawer
+              open={padOpen}
+              layout={padOpen ? "side" : "bottom"}
+              resetSignal={currentItem.attemptId}
+              onClose={() => setPadOpen(false)}
+              onDrawUsed={() => setPadUsed(true)}
+            />
+          </div>
+          </div>
         </>
       )}
     </div>

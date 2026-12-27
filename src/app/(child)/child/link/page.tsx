@@ -108,21 +108,21 @@ export default function ChildLinkPage() {
               {record ? (
                 <QRCodeSVG
                   value={`acu-link:${record.code}`}
-                  size={180}
+                  size={168}
                   bgColor="#E0E5EC"
                   fgColor="#3D4852"
                   level="M"
                 />
               ) : (
-                <div className="h-[180px] w-[180px]" />
+                <div className="h-[168px] w-[168px]" />
               )}
             </div>
           </div>
         </div>
 
         {/* 6-digit PIN */}
-        <div className="mx-auto max-w-sm rounded-[24px] px-6 py-5 neu-inset-deep">
-          <p className="font-display text-4xl font-extrabold tracking-[0.35em] text-[#6C63FF] sm:text-5xl">
+        <div className="mx-auto max-w-sm rounded-[24px] px-4 py-4 neu-inset-deep sm:px-6 sm:py-5">
+          <p className="font-display text-3xl font-extrabold tracking-[0.22em] text-[#6C63FF] sm:text-5xl sm:tracking-[0.35em]">
             {record?.code ?? "------"}
           </p>
         </div>

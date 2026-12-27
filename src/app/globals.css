@@ -18,6 +18,8 @@
     scroll-behavior: smooth;
     background-color: #E0E5EC;
     color: #3D4852;
+    overscroll-behavior-y: contain;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -26,11 +28,25 @@
     font-family: var(--font-body);
     min-height: 100dvh;
     overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  button, a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
   }
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* Neumorphism (Soft UI) Dual-Shadow System — RGBA only */

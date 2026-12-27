@@ -160,59 +160,59 @@ export default function ParentDashboardPage() {
 
       {activeChild && (
         <>
-          {/* Overview Stats */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <NeuCard padding="sm" className="flex items-center gap-4">
-              <NeuIconWell>
-                <Flame className="h-6 w-6 text-[#6C63FF]" />
+          {/* Overview Stats — 2×2 on phones, 4-across on tablets/desktop */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            <NeuCard padding="none" className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
+              <NeuIconWell size="sm" className="sm:h-14 sm:w-14">
+                <Flame className="h-5 w-5 text-[#6C63FF] sm:h-6 sm:w-6" />
               </NeuIconWell>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] sm:text-xs">
                   {t.parent.statsStreak}
                 </p>
-                <p className="font-display text-2xl font-extrabold text-[#3D4852]">
+                <p className="font-display text-lg font-extrabold text-[#3D4852] sm:text-2xl">
                   {activeChild.currentStreak} {t.child.days}
                 </p>
               </div>
             </NeuCard>
 
-            <NeuCard padding="sm" className="flex items-center gap-4">
-              <NeuIconWell>
-                <Gem className="h-6 w-6 text-[#38B2AC]" />
+            <NeuCard padding="none" className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
+              <NeuIconWell size="sm" className="sm:h-14 sm:w-14">
+                <Gem className="h-5 w-5 text-[#38B2AC] sm:h-6 sm:w-6" />
               </NeuIconWell>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] sm:text-xs">
                   {t.parent.statsGems}
                 </p>
-                <p className="font-display text-2xl font-extrabold text-[#3D4852]">
+                <p className="font-display text-lg font-extrabold text-[#3D4852] sm:text-2xl">
                   {activeChild.gemsBalance}
                 </p>
               </div>
             </NeuCard>
 
-            <NeuCard padding="sm" className="flex items-center gap-4">
-              <NeuIconWell>
-                <BookOpenCheck className="h-6 w-6 text-[#6C63FF]" />
+            <NeuCard padding="none" className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
+              <NeuIconWell size="sm" className="sm:h-14 sm:w-14">
+                <BookOpenCheck className="h-5 w-5 text-[#6C63FF] sm:h-6 sm:w-6" />
               </NeuIconWell>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] sm:text-xs">
                   {t.parent.statsTopics}
                 </p>
-                <p className="font-display text-2xl font-extrabold text-[#3D4852]">
+                <p className="font-display text-lg font-extrabold text-[#3D4852] sm:text-2xl">
                   {activeChild.activeNodes.length}
                 </p>
               </div>
             </NeuCard>
 
-            <NeuCard padding="sm" className="flex items-center gap-4">
-              <NeuIconWell>
-                <GraduationCap className="h-6 w-6 text-[#38B2AC]" />
+            <NeuCard padding="none" className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
+              <NeuIconWell size="sm" className="sm:h-14 sm:w-14">
+                <GraduationCap className="h-5 w-5 text-[#38B2AC] sm:h-6 sm:w-6" />
               </NeuIconWell>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] sm:text-xs">
                   {t.parent.statsYear}
                 </p>
-                <p className="font-display text-lg font-extrabold text-[#3D4852]">
+                <p className="font-display text-sm font-extrabold text-[#3D4852] sm:text-lg leading-tight">
                   {activeChild.schoolYear === 1
                     ? t.landing.std1Label
                     : t.landing.std5Label}
@@ -221,8 +221,8 @@ export default function ParentDashboardPage() {
             </NeuCard>
           </div>
 
-          {/* 4-Tab Bar */}
-          <div className="flex flex-wrap gap-3 rounded-[24px] p-2 neu-inset">
+          {/* 4-Tab Bar — clean 2×2 grid on phones */}
+          <div className="grid grid-cols-2 gap-2.5 rounded-[24px] p-2 neu-inset sm:flex sm:flex-wrap sm:gap-3">
             {tabs.map((tab) => {
               const selected = activeTab === tab.key;
               return (
@@ -230,7 +230,7 @@ export default function ParentDashboardPage() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`min-h-12 inline-flex items-center gap-2 rounded-2xl px-5 text-sm font-bold transition-all duration-300 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${
+                  className={`min-h-12 inline-flex items-center justify-center sm:justify-start gap-2 rounded-2xl px-3 sm:px-5 text-xs sm:text-sm font-bold transition-all duration-300 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] ${
                     selected
                       ? "neu-extruded-sm text-[#6C63FF]"
                       : "text-[#6B7280] hover:text-[#3D4852]"

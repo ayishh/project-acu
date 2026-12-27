@@ -23,11 +23,13 @@ const PEN_COLORS = [
 export function ScratchpadDrawer({
   open,
   resetSignal,
+  layout = "bottom",
   onClose,
   onDrawUsed,
 }: {
   open: boolean;
   resetSignal: string;
+  layout?: "side" | "bottom";
   onClose: () => void;
   onDrawUsed: () => void;
 }) {
@@ -231,7 +233,9 @@ export function ScratchpadDrawer({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="h-52 w-full cursor-crosshair touch-none sm:h-64"
+          className={`w-full cursor-crosshair touch-none ${
+            layout === "side" ? "h-64 sm:h-72 lg:h-[420px]" : "h-52 sm:h-64"
+          }`}
         />
       </div>
     </div>

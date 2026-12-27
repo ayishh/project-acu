@@ -27,35 +27,40 @@ export default function HomePage() {
   return (
     <div className="space-y-12 md:space-y-16">
       {/* Hero Section with concentric neumorphic art */}
-      <section className="relative overflow-hidden py-8 md:py-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
+      <section className="relative overflow-hidden py-2 md:py-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold tracking-wide text-[#6C63FF] neu-inset-sm">
               <Sparkles className="h-4 w-4" />
               {t.landing.badge}
             </span>
 
-            <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-[#3D4852] sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#3D4852] sm:text-5xl">
               {t.landing.title}
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#6B7280] md:text-lg">
+            <p className="max-w-xl text-sm leading-relaxed text-[#6B7280] sm:text-base md:text-lg">
               {t.landing.subtitle}
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Link href="/child?child=child-naddine">
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:gap-4">
+              <Link href="/child?child=child-naddine" className="w-full sm:w-auto">
                 <NeuButton
                   variant="primary"
                   size="lg"
+                  className="w-full sm:w-auto"
                   onClick={() => setActiveChild("child-naddine")}
                 >
                   {t.landing.openChild}
                   <ArrowRight className="h-5 w-5" />
                 </NeuButton>
               </Link>
-              <Link href="/parent">
-                <NeuButton variant="secondary" size="lg">
+              <Link href="/parent" className="w-full sm:w-auto">
+                <NeuButton
+                  variant="secondary"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
                   {t.landing.openParent}
                 </NeuButton>
               </Link>
@@ -64,22 +69,22 @@ export default function HomePage() {
 
           {/* Concentric tactile circles (Extruded -> Inset -> Extruded) */}
           <div className="flex items-center justify-center lg:col-span-5">
-            <div className="relative flex h-64 w-64 max-w-md items-center justify-center rounded-full neu-extruded sm:h-72 sm:w-72 animate-float-slow">
-              <div className="flex h-48 w-48 items-center justify-center rounded-full neu-inset-deep sm:h-52 sm:w-52">
-                <div className="flex h-32 w-32 flex-col items-center justify-center rounded-full neu-extruded transition-transform duration-500 hover:scale-105 hover:rotate-3">
-                  <span className="font-display text-3xl font-extrabold text-[#6C63FF]">
+            <div className="relative flex h-48 w-48 max-w-md items-center justify-center rounded-full neu-extruded sm:h-60 sm:w-60 animate-float-slow">
+              <div className="flex h-36 w-36 items-center justify-center rounded-full neu-inset-deep sm:h-44 sm:w-44">
+                <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full neu-extruded transition-transform duration-500 hover:scale-105 hover:rotate-3 sm:h-28 sm:w-28">
+                  <span className="font-display text-2xl font-extrabold text-[#6C63FF] sm:text-3xl">
                     10
                   </span>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
                     Q / day
                   </span>
                 </div>
               </div>
-              <span className="absolute -top-2 right-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl neu-extruded-sm text-[#38B2AC] animate-float">
-                <Gift className="h-6 w-6" />
+              <span className="absolute -top-2 right-5 inline-flex h-10 w-10 items-center justify-center rounded-2xl neu-extruded-sm text-[#38B2AC] animate-float sm:h-12 sm:w-12">
+                <Gift className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
-              <span className="absolute bottom-2 left-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl neu-extruded-sm text-[#6C63FF]">
-                <QrCode className="h-6 w-6" />
+              <span className="absolute bottom-1 left-3 inline-flex h-10 w-10 items-center justify-center rounded-2xl neu-extruded-sm text-[#6C63FF] sm:h-12 sm:w-12">
+                <QrCode className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
             </div>
           </div>

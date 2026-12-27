@@ -37,8 +37,8 @@ export function AppHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#E0E5EC]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-8">
+    <header className="sticky top-0 z-40 bg-[#E0E5EC]/90 backdrop-blur-md pt-safe">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 md:px-6 md:py-4">
         <Link
           href="/"
           className="group flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E0E5EC]"
@@ -47,10 +47,10 @@ export function AppHeader() {
             <Plus className="h-6 w-6 stroke-[3]" />
           </span>
           <span className="flex flex-col">
-            <span className="font-display text-lg font-extrabold leading-tight tracking-tight text-[#3D4852]">
+            <span className="font-display text-base font-extrabold leading-tight tracking-tight text-[#3D4852] sm:text-lg">
               {t.appName}
             </span>
-            <span className="hidden text-xs font-medium text-[#6B7280] sm:inline">
+            <span className="hidden text-xs font-medium text-[#6B7280] md:inline">
               {t.appSubtitle}
             </span>
           </span>
